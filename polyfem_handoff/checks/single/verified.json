@@ -1,0 +1,39 @@
+{
+  "volumes": {
+    "1": 0.9999999999999999
+  },
+  "raw_points": 708,
+  "retained": 708,
+  "removed": 0,
+  "tets": 3047,
+  "entities": {
+    "1": 3047
+  },
+  "gmsh_entities": {
+    "0": 3047
+  },
+  "file": {
+    "headers": [
+      "Gmsh physical group 1, 3,047 elements."
+    ],
+    "material_E": {
+      "1001": 10000.0
+    },
+    "physical_to_body": {
+      "1": 1001
+    }
+  },
+  "sop": {
+    "headers": [
+      "Gmsh physical group 1, 3,047 elements."
+    ],
+    "material_E": {
+      "1001": 10000.0
+    },
+    "physical_to_body": {
+      "1": 1001
+    },
+    "solve_exit": 0,
+    "run_status": "Completed in 0 s, 1 time steps (exit status 0). Press Open Results to view it."
+  }
+}

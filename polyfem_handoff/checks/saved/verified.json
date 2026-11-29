@@ -1,0 +1,54 @@
+{
+  "volumes": {
+    "0": 2.3443441329041295e-10,
+    "1": 0.0007644135808326619,
+    "2": 0.0005304950944119426
+  },
+  "raw_points": 8208,
+  "retained": 8208,
+  "removed": 0,
+  "tets": 28796,
+  "entities": {
+    "0": 1,
+    "1": 18060,
+    "2": 10735
+  },
+  "gmsh_entities": {
+    "1": 12878,
+    "2": 15918
+  },
+  "file": {
+    "headers": [
+      "Gmsh physical group 1, 18,060 elements.",
+      "Gmsh physical group 2, 10,735 elements.",
+      "Elements without a Gmsh physical group, 1 elements."
+    ],
+    "material_E": {
+      "1001": 10000.0,
+      "1002": 20000.0,
+      "1003": 30000.0
+    },
+    "physical_to_body": {
+      "1": 1001,
+      "2": 1002,
+      "0": 1003
+    }
+  },
+  "sop": {
+    "headers": [
+      "Gmsh physical group 1, 1 elements.",
+      "Gmsh physical group 2, 18,060 elements.",
+      "Gmsh physical group 3, 10,735 elements."
+    ],
+    "material_E": {
+      "1001": 10000.0,
+      "1002": 20000.0,
+      "1003": 30000.0
+    },
+    "physical_to_body": {
+      "1": 1001,
+      "2": 1002,
+      "3": 1003
+    }
+  }
+}

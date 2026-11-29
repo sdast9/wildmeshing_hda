@@ -1,0 +1,84 @@
+= fTetWild =
+
+"""Robust tetrahedral meshing of surface meshes with fTetWild, including exact multi-input CSG."""
+
+This node wraps the fTetWild command-line tool
+(https://wildmeshing.github.io/ftetwild/). It exports the connected input
+surfaces, runs fTetWild (in the background by default), and loads the
+resulting tetrahedral mesh back in — no external Python packages required.
+
+== Quick start ==
+
+# Set *fTetWild Binary* to your compiled `FloatTetwild_bin` (pre-filled if you built it in the default location).
+# Connect one or more closed surface meshes.
+# Pick a *Boolean Operation* on the CSG tab (with 2+ inputs).
+# Press *Run fTetWild*. The status field shows progress; the result loads automatically when done.
+
+== CSG with any number of inputs ==
+
+fTetWild performs *exact* booleans during meshing, so results are watertight
+tet meshes even where ordinary polygon booleans fail.
+
+Union All / Intersect All:
+    Combines every connected input.
+
+Subtract Rest From First:
+    Input 1 minus the union of all other inputs.
+
+Per-Input Operations:
+    Like a Boolean chain: the result so far is combined with each next input
+    using its own operation. Press *Match Operation Count To Inputs* after
+    changing connections.
+
+Custom JSON Tree:
+    Full control over the CSG tree. Reference connected inputs as `{0}`,
+    `{1}`, ... Example:
+    {{{
+    {"operation": "difference",
+     "left": {"operation": "union", "left": "{0}", "right": "{1}"},
+     "right": "{2}"}
+    }}}
+
+== Key parameters ==
+
+Envelope (epsilon):
+    How far the output may deviate from the input, relative to the bounding
+    box diagonal. Smaller = more faithful, slower.
+
+Ideal Edge Length:
+    Target element size (relative to bbox diagonal, or absolute units with
+    the toggle). Lower = denser mesh.
+
+Stop Energy:
+    Target element quality (max AMIPS energy). 10 is the default; lower
+    values give better-shaped tets but take longer.
+
+Quality attribute:
+    With *Import Quality Attribute* on, each tet gets a `quality` prim
+    attribute (fTetWild's energy-based color field) — useful for inspecting
+    problem areas with a color ramp.
+
+Entity attribute:
+    Every tet carries an `Entity` int prim attribute. After a multi-input
+    CSG run, each tet is classified against the original input surfaces
+    (winding number of its centroid), so tets from input 1 get Entity 1,
+    input 2 gets 2, and so on — e.g. for assigning different materials in a
+    downstream solver. *Overlap Regions Belong To* decides ownership where
+    inputs overlap. Entity 0 marks the rare tet not inside any input
+    (envelope boundary). With one input, Entity is always 1.
+
+== Troubleshooting ==
+
+CSG returns an empty mesh (single inputs work fine):
+    fTetWild's boolean inside/outside test is orientation-sensitive. If an
+    input's normals point inward, every tet classifies as "outside" and the
+    result is empty. *Auto-Fix Inward Normals* (on by default) detects and
+    fixes this at export time; the console notes when it does. Warnings are
+    also printed for non-watertight inputs (boundary or non-manifold edges).
+
+== Tips ==
+
+- The node passes through input 1 until a result exists, so you can keep it in a live chain.
+- Use *Sizing Field Mesh* to control density spatially with a background `.msh`.
+- *View Log* opens the full fTetWild console output for the last run.
+- Files are written to the *Work Folder* using the *File Basename*; separate nodes with different names never collide.

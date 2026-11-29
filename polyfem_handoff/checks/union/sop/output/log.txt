@@ -1,0 +1,57 @@
+[2026-11-29 16:40:23.005] [polyfem] [info] Saving output to /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/sop/output/
+[2026-11-29 16:40:23.006] [polyfem] [info] t0=0, dt=1, tend=1
+[2026-11-29 16:40:23.006] [polyfem] [info] Using variational formulation: NonlinearElasticTransient
+[2026-11-29 16:40:23.139] [polyfem] [info] Run manifest /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/sop/output/run-manifest.json (2026-11-29T21:40:23Z-14321-721f996a)
+[2026-11-29 16:40:23.140] [polyfem] [info] Loading mesh ...
+[2026-11-29 16:40:23.143] [polyfem] [info] mesh bb min [[-0.5, -0.5, -0.5]], max [[1, 0.5, 0.5]]
+[2026-11-29 16:40:23.143] [polyfem] [info]  took 0.0022936250000000005s
+[2026-11-29 16:40:23.146] [polyfem] [info] simplex_count: 	1103
+[2026-11-29 16:40:23.146] [polyfem] [info] prism_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] pyramid_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] regular_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] regular_boundary_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] simple_singular_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] multi_singular_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] boundary_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] multi_singular_boundary_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] non_regular_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] non_regular_boundary_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] undefined_count: 	0
+[2026-11-29 16:40:23.146] [polyfem] [info] total count:	 1103
+[2026-11-29 16:40:23.146] [polyfem] [info] discretization orders: p=[1, 1], q=[1, 1]
+[2026-11-29 16:40:23.146] [polyfem] [info] Building not isoparametric basis...
+[2026-11-29 16:40:23.148] [polyfem] [info] n_bases 293
+[2026-11-29 16:40:23.148] [polyfem] [info]  took 0.002057041666666667s
+[2026-11-29 16:40:23.148] [polyfem] [info] n bases: 293
+[2026-11-29 16:40:23.148] [polyfem] [info] Counting flipped elements...
+[2026-11-29 16:40:23.148] [polyfem] [info]  done
+[2026-11-29 16:40:23.148] [polyfem] [info] hmin: 0.08278194437152252
+[2026-11-29 16:40:23.148] [polyfem] [info] hmax: 0.5540862397475166
+[2026-11-29 16:40:23.148] [polyfem] [info] havg: 0.24288637879844896
+[2026-11-29 16:40:23.148] [polyfem] [info] flipped elements 0
+[2026-11-29 16:40:23.148] [polyfem] [info] h: 0.5540862397475166
+[2026-11-29 16:40:23.148] [polyfem] [info] Building cache...
+[2026-11-29 16:40:23.149] [polyfem] [info]  took 0.0010327083333333336s
+[2026-11-29 16:40:23.149] [polyfem] [info] Done!
+[2026-11-29 16:40:23.149] [polyfem] [info] Assigning rhs...
+[2026-11-29 16:40:23.150] [polyfem] [info]  took 2.3958333333333337e-05s
+[2026-11-29 16:40:23.150] [polyfem] [info] Assembling mass mat...
+[2026-11-29 16:40:23.152] [polyfem] [info] average mass 5.119453924914666
+[2026-11-29 16:40:23.152] [polyfem] [info]  took 0.002130791666666667s
+[2026-11-29 16:40:23.152] [polyfem] [info] sparsity: 31005/772641
+[2026-11-29 16:40:23.152] [polyfem] [info] Solving NeoHookean
+[2026-11-29 16:40:23.155] [polyfem] [info] Saving vtu to /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/sop/output/step_0.vtu; volume=true, surface=false, contact=false, points=false, wireframe=false
+[2026-11-29 16:40:23.169] [polyfem] [info] Using hessian-scaled initial AL weight: 284407 (max |H| = 28440.7)
+[2026-11-29 16:40:23.177] [polyfem] [info] [SparseNewton][RobustArmijo] Finished: Gradient vector norm too small took 0.00730562s (iters=3 Δf=3.68099e-08 ‖∇f‖=1.23858e-06 ‖∇f‖_rel=3.20277e-10 ‖Δx‖=nan ‖Δx‖_rel=nan Δx⋅∇f(x)=nan 1/2Δx^THΔx=nan) (stopping criteria: iters=500 Δf=0 ‖∇f‖=2.96e-06 ‖∇f‖_rel=1e-10 ‖Δx‖=0 ‖Δx‖_rel=0 Δx⋅∇f(x)=-1.80625e-11 1/2Δx^THΔx=0)
+[2026-11-29 16:40:23.178] [polyfem] [info] Saving vtu to /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/sop/output/step_1.vtu; volume=true, surface=false, contact=false, points=false, wireframe=false
+[2026-11-29 16:40:23.188] [polyfem] [info] 1/1  t=1
+[2026-11-29 16:40:23.188] [polyfem] [info]  took 0.036544416666666676s
+[2026-11-29 16:40:23.188] [polyfem] [info] Computing errors...
+[2026-11-29 16:40:23.188] [polyfem] [info]  took 0.00023875000000000006s
+[2026-11-29 16:40:23.188] [polyfem] [info] -- L2 error: 0.007219303535629664
+[2026-11-29 16:40:23.188] [polyfem] [info] -- Lp error: 0.008037276449405412
+[2026-11-29 16:40:23.188] [polyfem] [info] -- H1 error: 0.015458496475212226
+[2026-11-29 16:40:23.188] [polyfem] [info] -- H1 semi error: 0.013669190529603201
+[2026-11-29 16:40:23.188] [polyfem] [info] -- Linf error: 0.009749764926314004
+[2026-11-29 16:40:23.188] [polyfem] [info] -- grad max error: 0.011069193986604433
+[2026-11-29 16:40:23.188] [polyfem] [info] total time: 0.04304983333333334s

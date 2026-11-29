@@ -1,0 +1,85 @@
+ASSET fTetwild_polyfem::1.0 /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/fTetWild_PolyFEM.hdanc
+ASSET MSH_Reader::3.0 /Users/stevenabramowitch/Downloads/fable_polyfem/houdini_HDAs/sop_MSH_Reader.3.0.hdanc
+ASSET writeMSH::2 /Users/stevenabramowitch/Downloads/fable_polyfem/houdini_HDAs/sop_writeMSH.2.hdanc
+ASSET stevenabramowitch::dev::PolyFEM::2.0 /Users/stevenabramowitch/Downloads/fable_polyfem/houdini_HDAs/object_stevenabramowitch.dev.PolyFEM.2.0.hdanc
+[fTetWild] /Users/stevenabramowitch/Downloads/wildmeshing/fTetWild/build/FloatTetwild_bin --csg /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh_csg.json -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh.msh -e 0.001 -l 0.22 --stop-energy 10.0 --level 2 --max-threads 2
+[fTetWild] fTetwild_polyfem1 finished in 0.6s -> /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh.msh
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh.msh -0 -format msh41 -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/reference41.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:40:22 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh.msh'...
+Info    : 1996 nodes
+Info    : 1103 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/reference41.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/reference41.msh'
+Info    : Stopped on Sun Nov 29 16:40:22 2026 (From start: Wall 0.00259787s, CPU 0.037971s)
+[fTetWild] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh_polyfem.msh
+Wrote 1103 tetrahedra in 2 regions to /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/standalone.msh
+[PolyFEM HDA] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input/params.json
+[PolyFEM HDA] PolyFEM running in background (pid 14320); log: /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/output/log.txt
+SOLVE ['/Users/stevenabramowitch/Downloads/fable_polyfem/polyfem/build/PolyFEM_bin', '-j', '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input/params.json', '-o', '../output/', '--log_level', '2'] /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input
+[PolyFEM HDA] PolyFEM (/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file): Completed in 0 s, 1 time steps (exit status 0). Press Open Results to view it.
+[PolyFEM HDA] Geometry 1: loaded volume mesh from SOP /obj/union/fTetwild_polyfem1 (1103 tets, 0 hexes).
+[PolyFEM HDA] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/sop/input/params.json
+[PolyFEM HDA] PolyFEM running in background (pid 14321); log: /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/sop/output/log.txt
+SOLVE ['/Users/stevenabramowitch/Downloads/fable_polyfem/polyfem/build/PolyFEM_bin', '-j', '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/sop/input/params.json', '-o', '../output/', '--log_level', '2'] /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/sop/input
+[PolyFEM HDA] PolyFEM (/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/sop): Completed in 0 s, 1 time steps (exit status 0). Press Open Results to view it.
+VERIFIED union {"volumes": {"1": 1.0, "2": 0.5}, "shared_faces": 50, "shared_area": 1.0, "plane_x": 0.5, "raw_points": 1996, "retained": 293, "removed": 1703, "tets": 1103, "entities": {"1": 721, "2": 382}, "gmsh_entities": {"1": 402, "2": 701}, "file": {"headers": ["Gmsh physical group 1, 721 elements.", "Gmsh physical group 2, 382 elements."], "material_E": {"1001": 10000.0, "1002": 20000.0}, "physical_to_body": {"1": 1001, "2": 1002}, "solve_exit": 0, "run_status": "Completed in 0 s, 1 time steps (exit status 0). Press Open Results to view it."}, "sop": {"headers": ["Gmsh physical group 1, 721 elements.", "Gmsh physical group 2, 382 elements."], "material_E": {"1001": 10000.0, "1002": 20000.0}, "physical_to_body": {"1": 1001, "2": 1002}, "solve_exit": 0, "run_status": "Completed in 0 s, 1 time steps (exit status 0). Press Open Results to view it."}}
+[fTetWild] /Users/stevenabramowitch/Downloads/wildmeshing/fTetWild/build/FloatTetwild_bin -i /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/mesh_in0.obj -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/mesh.msh -e 0.001 -l 0.22 --stop-energy 10.0 --level 2 --max-threads 2
+[fTetWild] fTetwild_polyfem1 finished in 0.5s -> /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/mesh.msh
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/mesh.msh -0 -format msh41 -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/reference41.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:40:23 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/mesh.msh'...
+Info    : 708 nodes
+Info    : 3047 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/mesh.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/reference41.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/reference41.msh'
+Info    : Stopped on Sun Nov 29 16:40:23 2026 (From start: Wall 0.00353304s, CPU 0.038916s)
+[fTetWild] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/mesh_polyfem.msh
+Wrote 3047 tetrahedra in 1 regions to /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/standalone.msh
+[PolyFEM HDA] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/file/input/params.json
+[PolyFEM HDA] Geometry 1: loaded volume mesh from SOP /obj/single/fTetwild_polyfem1 (3047 tets, 0 hexes).
+[PolyFEM HDA] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/sop/input/params.json
+[PolyFEM HDA] PolyFEM running in background (pid 14328); log: /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/sop/output/log.txt
+SOLVE ['/Users/stevenabramowitch/Downloads/fable_polyfem/polyfem/build/PolyFEM_bin', '-j', '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/sop/input/params.json', '-o', '../output/', '--log_level', '2'] /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/sop/input
+[PolyFEM HDA] PolyFEM (/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/single/sop): Completed in 0 s, 1 time steps (exit status 0). Press Open Results to view it.
+VERIFIED single {"volumes": {"1": 0.9999999999999999}, "raw_points": 708, "retained": 708, "removed": 0, "tets": 3047, "entities": {"1": 3047}, "gmsh_entities": {"0": 3047}, "file": {"headers": ["Gmsh physical group 1, 3,047 elements."], "material_E": {"1001": 10000.0}, "physical_to_body": {"1": 1001}}, "sop": {"headers": ["Gmsh physical group 1, 3,047 elements."], "material_E": {"1001": 10000.0}, "physical_to_body": {"1": 1001}, "solve_exit": 0, "run_status": "Completed in 0 s, 1 time steps (exit status 0). Press Open Results to view it."}}
+[fTetWild] /Users/stevenabramowitch/Downloads/wildmeshing/fTetWild/build/FloatTetwild_bin --csg /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/mesh_csg.json -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/mesh.msh -e 0.001 -l 0.22 --stop-energy 10.0 --level 2 --max-threads 2 --no-binary
+[fTetWild] fTetwild_polyfem1 finished in 0.6s -> /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/mesh.msh
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/mesh.msh -0 -format msh41 -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/reference41.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:40:24 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/mesh.msh'...
+Info    : 2029 nodes
+Info    : 1119 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/mesh.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/reference41.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/reference41.msh'
+Info    : Stopped on Sun Nov 29 16:40:24 2026 (From start: Wall 0.0032285s, CPU 0.038917s)
+[fTetWild] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/mesh_polyfem.msh
+Wrote 1119 tetrahedra in 2 regions to /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/standalone.msh
+[PolyFEM HDA] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/file/input/params.json
+[PolyFEM HDA] Geometry 1: loaded volume mesh from SOP /obj/last/fTetwild_polyfem1 (1119 tets, 0 hexes).
+[PolyFEM HDA] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/last/sop/input/params.json
+VERIFIED last {"volumes": {"1": 0.5, "2": 0.99999879916264}, "shared_faces": 36, "shared_area": 1.0, "plane_x": 0, "raw_points": 2029, "retained": 298, "removed": 1731, "tets": 1119, "entities": {"1": 469, "2": 650}, "gmsh_entities": {"1": 469, "2": 650}, "file": {"headers": ["Gmsh physical group 1, 469 elements.", "Gmsh physical group 2, 650 elements."], "material_E": {"1001": 10000.0, "1002": 20000.0}, "physical_to_body": {"1": 1001, "2": 1002}}, "sop": {"headers": ["Gmsh physical group 1, 469 elements.", "Gmsh physical group 2, 650 elements."], "material_E": {"1001": 10000.0, "1002": 20000.0}, "physical_to_body": {"1": 1001, "2": 1002}}}
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh.msh -0 -format msh41 -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/reference41.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:40:25 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh.msh'...
+Info    : 8208 nodes
+Info    : 28796 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/reference41.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/reference41.msh'
+Info    : Stopped on Sun Nov 29 16:40:25 2026 (From start: Wall 0.0242837s, CPU 0.058357s)
+[fTetWild] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh_polyfem.msh
+Wrote 28796 tetrahedra in 3 regions to /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/standalone.msh
+[PolyFEM HDA] Check Setup: 1 warning(s); see the Check Setup report on the Main tab.
+[PolyFEM HDA] Check Setup warnings:
+- Geometry 1 is not held in xyz: no Dirichlet condition fixes it. A quasistatic run looks for an equilibrium, and a body free to move has none, so PolyFEM usually stops with 'Reached iteration limit'. Fix part of its surface (Dirichlet [0, 0, 0]), or make the run dynamic (turn off Quasistatic on the Time tab).
+[PolyFEM HDA] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/file/input/params.json
+[PolyFEM HDA] Geometry 1: loaded volume mesh from SOP /obj/saved/fTetwild_polyfem1 (28796 tets, 0 hexes).
+[PolyFEM HDA] Check Setup: 1 warning(s); see the Check Setup report on the Main tab.
+[PolyFEM HDA] Check Setup warnings:
+- Geometry 1 is not held in xyz: no Dirichlet condition fixes it. A quasistatic run looks for an equilibrium, and a body free to move has none, so PolyFEM usually stops with 'Reached iteration limit'. Fix part of its surface (Dirichlet [0, 0, 0]), or make the run dynamic (turn off Quasistatic on the Time tab).
+[PolyFEM HDA] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/sop/input/params.json
+VERIFIED saved {"volumes": {"0": 2.3443441329041295e-10, "1": 0.0007644135808326619, "2": 0.0005304950944119426}, "raw_points": 8208, "retained": 8208, "removed": 0, "tets": 28796, "entities": {"0": 1, "1": 18060, "2": 10735}, "gmsh_entities": {"1": 12878, "2": 15918}, "file": {"headers": ["Gmsh physical group 1, 18,060 elements.", "Gmsh physical group 2, 10,735 elements.", "Elements without a Gmsh physical group, 1 elements."], "material_E": {"1001": 10000.0, "1002": 20000.0, "1003": 30000.0}, "physical_to_body": {"1": 1001, "2": 1002, "0": 1003}}, "sop": {"headers": ["Gmsh physical group 1, 1 elements.", "Gmsh physical group 2, 18,060 elements.", "Gmsh physical group 3, 10,735 elements."], "material_E": {"1001": 10000.0, "1002": 20000.0, "1003": 30000.0}, "physical_to_body": {"1": 1001, "2": 1002, "3": 1003}}}

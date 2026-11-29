@@ -1,0 +1,1218 @@
+{
+  "build": {
+    "build": {
+      "cmake": "4.5.1",
+      "compiler": "AppleClang 21.0.0.21000101",
+      "compiler_path": "/usr/bin/c++",
+      "configuration": "RelWithDebInfo",
+      "cxx_flags": "",
+      "cxx_flags_configuration": "-O2 -g -DNDEBUG",
+      "generator": "Unix Makefiles",
+      "host_system": "Darwin-25.6.0",
+      "options": {
+        "POLYFEM_CODE_COVERAGE": "OFF",
+        "POLYFEM_PORTABLE_BUILD": "OFF",
+        "POLYFEM_WITH_CLIPPER": "ON",
+        "POLYFEM_WITH_CUDA": "OFF",
+        "POLYFEM_WITH_ITR": "",
+        "POLYFEM_WITH_MISO": "OFF",
+        "POLYFEM_WITH_MMG": "ON",
+        "POLYFEM_WITH_OPTIMIZATION": "ON",
+        "POLYFEM_WITH_PYTHON": "ON",
+        "POLYFEM_WITH_TESTS": "ON",
+        "POLYFEM_WITH_TRIANGLE": "OFF"
+      },
+      "target_system": "Darwin-arm64",
+      "threading": "TBB"
+    },
+    "schema": "polyfem.build-info",
+    "sources": {
+      "ipc_toolkit": {
+        "branch": "semi-implicit-stiffness",
+        "commit": "706f55e8ff224478dafe50046c3d628ca508d60c",
+        "commit_time": "2026-11-18T16:55:44-05:00",
+        "declared_pin": "706f55e8ff224478dafe50046c3d628ca508d60c",
+        "declared_repository": "sdast9/ipc-toolkit",
+        "dirty": false,
+        "git_toplevel": "/Users/stevenabramowitch/Downloads/fable_polyfem/ipc-toolkit-fork",
+        "is_toplevel": true,
+        "matches_declared_pin": true,
+        "patch_sha256": null,
+        "path": "/Users/stevenabramowitch/Downloads/fable_polyfem/ipc-toolkit-fork",
+        "source_override": "/Users/stevenabramowitch/Downloads/fable_polyfem/ipc-toolkit-fork",
+        "state": "git",
+        "tracked_changes": 0,
+        "untracked_count": 0,
+        "untracked_first": [],
+        "untracked_hashed": 0
+      },
+      "polyfem": {
+        "branch": "main",
+        "commit": "98e7b713f92e412b3d1ffc79c4e9fd8f7879382c",
+        "commit_time": "2026-11-21T22:54:43-05:00",
+        "declared_pin": null,
+        "declared_repository": null,
+        "dirty": false,
+        "git_toplevel": "/Users/stevenabramowitch/Downloads/fable_polyfem/polyfem",
+        "is_toplevel": true,
+        "matches_declared_pin": null,
+        "patch_sha256": null,
+        "path": "/Users/stevenabramowitch/Downloads/fable_polyfem/polyfem",
+        "source_override": null,
+        "state": "git",
+        "tracked_changes": 0,
+        "untracked_count": 0,
+        "untracked_first": [],
+        "untracked_hashed": 0
+      },
+      "polysolve": {
+        "branch": "iteration-callback",
+        "commit": "d6b534de0f1c10a5098edd2a32c0352a6dacaeef",
+        "commit_time": "2026-11-20T16:50:02-05:00",
+        "declared_pin": "d6b534de0f1c10a5098edd2a32c0352a6dacaeef",
+        "declared_repository": "sdast9/polysolve",
+        "dirty": false,
+        "git_toplevel": "/Users/stevenabramowitch/Downloads/fable_polyfem/polysolve-merged",
+        "is_toplevel": true,
+        "matches_declared_pin": true,
+        "patch_sha256": null,
+        "path": "/Users/stevenabramowitch/Downloads/fable_polyfem/polysolve-merged",
+        "source_override": "/Users/stevenabramowitch/Downloads/fable_polyfem/polysolve-merged",
+        "state": "git",
+        "tracked_changes": 0,
+        "untracked_count": 0,
+        "untracked_first": [],
+        "untracked_hashed": 0
+      }
+    },
+    "test_data_declared_pin": "ab05238a1cf8675db2202a0d7bb2455acae3949f",
+    "version": 1
+  },
+  "completion": {
+    "exit_status": 0,
+    "finished_at": "2026-11-29T21:40:22Z",
+    "message": null,
+    "peak_rss_mb": 70.75,
+    "status": "completed",
+    "steps_recorded": 1,
+    "wall_seconds": 0.163370083
+  },
+  "diagnostics": {
+    "files": {
+      "log": null,
+      "manifest": "/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/output/run-manifest.json",
+      "output_json": null,
+      "physical_diagnostics": null,
+      "trim_predictors": null
+    },
+    "physical_balance_tolerance": 1e-06,
+    "physical_diagnostics": false,
+    "physical_diagnostics_contact_path": false,
+    "schemas": {
+      "polyfem.build-info": 1,
+      "polyfem.coefficient-event": 1,
+      "polyfem.physical-diagnostics": 3,
+      "polyfem.run-manifest": 1,
+      "polyfem.solver-attempt": 3,
+      "polyfem.trim-predictors": 1
+    },
+    "trim_predictors": false
+  },
+  "input": {
+    "characteristic_force_density": {
+      "effective": 10000.0,
+      "scope": "solver/advanced/characteristic_force_density; a nonpositive setting means the SI default 1e4 (NLProblem::grad_norm_rescaling: F0 * L^1.5 in 3D, F0 * L in 2D for the L2 norm)",
+      "setting": 10000.0
+    },
+    "common_chain": [],
+    "effective": {
+      "boundary_conditions": {
+        "dirichlet_boundary": [
+          {
+            "dimension": [
+              true,
+              true,
+              true
+            ],
+            "fe_space": -1,
+            "id": 10010101,
+            "interpolation": [],
+            "time_reference": [],
+            "value": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "dimension": [
+              true,
+              true,
+              true
+            ],
+            "fe_space": -1,
+            "id": 10010201,
+            "interpolation": [],
+            "time_reference": [],
+            "value": [
+              0,
+              0,
+              "-0.01*t"
+            ]
+          },
+          {
+            "dimension": [
+              true,
+              true,
+              true
+            ],
+            "fe_space": -1,
+            "id": 10020101,
+            "interpolation": [],
+            "time_reference": [],
+            "value": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "dimension": [
+              true,
+              true,
+              true
+            ],
+            "fe_space": -1,
+            "id": 10020201,
+            "interpolation": [],
+            "time_reference": [],
+            "value": [
+              0,
+              0,
+              "-0.01*t"
+            ]
+          }
+        ],
+        "growth_nodal_field": "",
+        "neumann_boundary": [],
+        "nodal_neumann_boundary": [],
+        "normal_aligned_neumann_boundary": [],
+        "obstacle_displacements": [],
+        "periodic": [],
+        "pressure_boundary": [],
+        "pressure_cavity": [],
+        "rhs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "common": "",
+      "constraints": {
+        "hard": [],
+        "soft": [],
+        "zero_mean": false
+      },
+      "contact": {
+        "adhesion": {
+          "adhesion_enabled": false,
+          "adhesion_strength": 0.001,
+          "dhat_a": 0.01,
+          "dhat_p": 0.001,
+          "epsa": 0.001,
+          "tangential_adhesion_coefficient": 0.0
+        },
+        "alpha_n": 0.5,
+        "alpha_t": 0.5,
+        "barrier": "default",
+        "collision_set_type": "IPC",
+        "dhat": 0.001,
+        "dhat_percentage": 0.8,
+        "enabled": false,
+        "epsv": 0.001,
+        "esp_params": {
+          "area_weights": true,
+          "dbar_factor": 1.0,
+          "normalize_weights": true,
+          "quadrature_order": 1
+        },
+        "friction_coefficient": 0,
+        "min_distance_ratio": 0.5,
+        "periodic": false,
+        "skip_obstacles": false,
+        "use_adaptive_dhat": false,
+        "use_area_weighting": true,
+        "use_convergent_formulation": false,
+        "use_esp_formulation": false,
+        "use_gcp_formulation": false,
+        "use_improved_max_operator": true,
+        "use_physical_barrier": true
+      },
+      "geometry": [
+        {
+          "advanced": {
+            "force_linear_geometry": false,
+            "min_component": -1,
+            "normalize_mesh": false,
+            "refinement_location": 0.5
+          },
+          "curve_selection": null,
+          "enabled": true,
+          "extract": "volume",
+          "is_obstacle": false,
+          "mesh": "mesh_polyfem.msh",
+          "n_refs": 0,
+          "surface_selection": [
+            {
+              "boundary_only": true,
+              "file": "surface_sidesets1_tri.txt",
+              "relative": false
+            }
+          ],
+          "transformation": {
+            "dimensions": 1,
+            "rotation": [
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "rotation_mode": "xyz",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "type": "mesh",
+          "unit": "",
+          "volume_selection": "volumes1.txt"
+        }
+      ],
+      "initial_conditions": {
+        "acceleration": [],
+        "solution": [],
+        "velocity": []
+      },
+      "input": {
+        "checkpoint": {
+          "path": "",
+          "reorder": false
+        }
+      },
+      "materials": [
+        {
+          "E": 10000.0,
+          "id": 1001,
+          "nu": 0.3,
+          "phi": 0,
+          "psi": 0,
+          "rho": 1000.0,
+          "type": "NeoHookean"
+        },
+        {
+          "E": 20000.0,
+          "id": 1002,
+          "nu": 0.3,
+          "phi": 0,
+          "psi": 0,
+          "rho": 1000.0,
+          "type": "NeoHookean"
+        }
+      ],
+      "output": {
+        "advanced": {
+          "compute_error": true,
+          "curved_mesh_size": false,
+          "save_ccd_debug_meshes": false,
+          "save_nl_solve_sequence": false,
+          "save_solve_sequence_debug": false,
+          "save_time_sequence": true,
+          "sol_at_node": -1,
+          "sol_on_grid": -1.0,
+          "spectrum": false,
+          "timestep_prefix": "step_",
+          "vis_boundary_only": false
+        },
+        "checkpoint": {
+          "path": ""
+        },
+        "data": {
+          "advanced": {
+            "reorder_nodes": false
+          },
+          "diagnostic_state": "",
+          "full_mat": "",
+          "mises": "",
+          "nodes": "",
+          "solution": "",
+          "stiffness_mat": "",
+          "stress_mat": ""
+        },
+        "directory": "/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input/../output/",
+        "json": "",
+        "log": {
+          "file_level": "trace",
+          "level": 2,
+          "path": "",
+          "quiet": false
+        },
+        "manifest": "run-manifest.json",
+        "paraview": {
+          "async": true,
+          "fields": [
+            "solution",
+            "F",
+            "cauchy_stess",
+            "body_ids",
+            "discr",
+            "nodes",
+            "elastic_forces"
+          ],
+          "file_name": "../output/sim.pvd",
+          "high_order_mesh": true,
+          "options": {
+            "acceleration": false,
+            "body_ids": true,
+            "contact_forces": false,
+            "discretization_order": true,
+            "force_high_order": false,
+            "forces": true,
+            "friction_forces": false,
+            "jacobian_validity": false,
+            "material": false,
+            "nodes": true,
+            "normal_adhesion_forces": false,
+            "obstacle_volume": true,
+            "scalar_values": false,
+            "tangential_adhesion_forces": false,
+            "tensor_values": true,
+            "use_hdf5": true,
+            "velocity": false
+          },
+          "points": false,
+          "skip_frame": 1,
+          "surface": false,
+          "vismesh_rel_area": 1e-05,
+          "volume": true,
+          "wireframe": false
+        },
+        "physical_balance_tolerance": 1e-06,
+        "physical_diagnostics": false,
+        "physical_diagnostics_contact_path": false,
+        "reference": {
+          "gradient": [],
+          "solution": []
+        },
+        "stats": false,
+        "trim_predictors": false
+      },
+      "provenance": {
+        "asset": "stevenabramowitch::dev::PolyFEM::2.0 (object_stevenabramowitch.dev.PolyFEM.2.0.hdanc)",
+        "asset_sha256": "94fab7898e65c12843043c8941644dce62d6f75bdafabac321fb37e7b4390aa8",
+        "asset_version": "",
+        "exported_at": "2026-11-29T21:40:22Z",
+        "producer": "houdini",
+        "producer_version": "22.0.508",
+        "scene": "/Users/stevenabramowitch/Downloads/wildmeshing/untitled.hip"
+      },
+      "root_path": "",
+      "solver": {
+        "adjoint_linear": {
+          "AMGCL": {
+            "precond": {
+              "class": "amg",
+              "coarsening": {
+                "aggr": {
+                  "eps_strong": 0
+                },
+                "estimate_spectral_radius": true,
+                "relax": 1,
+                "type": "smoothed_aggregation"
+              },
+              "direct_coarse": false,
+              "max_levels": 6,
+              "ncycle": 2,
+              "relax": {
+                "degree": 16,
+                "higher": 2,
+                "lower": 0.008333333333,
+                "power_iters": 100,
+                "scale": true,
+                "type": "chebyshev"
+              }
+            },
+            "solver": {
+              "maxiter": 1000,
+              "tol": 1e-10,
+              "type": "cg"
+            }
+          },
+          "CPUHybrid": {
+            "absolute_tolerance": 0,
+            "additive_mode": false,
+            "conditioning_threshold": 100,
+            "decompose_subdomains": true,
+            "expand_subdomains": true,
+            "gmm_jump_threshold": 10.0,
+            "gmm_tol": 0.001,
+            "max_gmm_iterations": 20,
+            "max_iter": 10000,
+            "max_subdomain_size": 1000000000,
+            "min_subdomain_size": 3,
+            "relative_tolerance": 1e-10,
+            "theta": 0.5
+          },
+          "Eigen::BiCGSTAB": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::ConjugateGradient": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::DGMRES": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::GMRES": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::LeastSquaresConjugateGradient": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::MINRES": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "GPUHybrid": {
+            "absolute_tolerance": 0,
+            "additive_mode": false,
+            "conditioning_threshold": 100,
+            "decompose_subdomains": true,
+            "expand_subdomains": true,
+            "gmm_jump_threshold": 10.0,
+            "gmm_tol": 0.001,
+            "max_gmm_iterations": 20,
+            "max_iter": 10000,
+            "max_subdomain_size": 1000000000,
+            "min_subdomain_size": 3,
+            "relative_tolerance": 1e-10,
+            "theta": 0.5
+          },
+          "Hypre": {
+            "dimension": 0,
+            "interp_rbms": false,
+            "max_iter": 1000,
+            "nodal_coarsening": false,
+            "pre_max_iter": 1,
+            "theta": 0.5,
+            "tolerance": 1e-10,
+            "use_gpu": false
+          },
+          "MAS": {
+            "absolute_tolerance": 1e-08,
+            "lazy_partitioning": true,
+            "max_iter": 10000,
+            "relative_tolerance": 0.0001,
+            "use_preconditioned_residual_norm": false
+          },
+          "Pardiso": {
+            "mtype": 11
+          },
+          "enable_overwrite_solver": false,
+          "precond": "Eigen::DiagonalPreconditioner",
+          "solver": "Eigen::AccelerateLDLT"
+        },
+        "advanced": {
+          "cache_size": 900000,
+          "characteristic_force_density": 10000,
+          "characteristic_length": -1,
+          "check_inversion": "Discrete",
+          "conservative_max_iter": 100000,
+          "failure_injection": {
+            "iteration": 0,
+            "kind": "named",
+            "phase": "none",
+            "step": 1
+          },
+          "jacobian_threshold": 0.0,
+          "lagged_regularization_iterations": 1,
+          "lagged_regularization_weight": 0.0,
+          "line_search_failure_restarts": 1,
+          "lump_mass_matrix": false,
+          "stall_restart": {
+            "alpha_basis": "feasible_bound",
+            "alpha_threshold": 0.01,
+            "enabled": true,
+            "feasible_ratio_threshold": 0.999,
+            "max_restarts": 20,
+            "min_iterations": 5,
+            "patience": 5,
+            "remedy": "force_psd_projection",
+            "soft_iteration_limit": -1
+          }
+        },
+        "augmented_lagrangian": {
+          "budget": {
+            "drift_tolerance": 0.01,
+            "max_passes": 0,
+            "progress_tolerance": 0.01,
+            "snap_tolerance": 0.01,
+            "stagnation_window": 0
+          },
+          "error": 0.01,
+          "eta": 0.99,
+          "initial_weight": "hessian_scaled",
+          "initial_weight_multiplier": 10.0,
+          "lumping": "row_sum",
+          "max_weight": 1e+30,
+          "nonlinear": {
+            "ADAM": {
+              "alpha": 0.001,
+              "beta_1": 0.9,
+              "beta_2": 0.999,
+              "epsilon": 1e-08
+            },
+            "BFGS": {
+              "curvature_damping": 0.2,
+              "curvature_policy": "Skip",
+              "curvature_restart": 1,
+              "curvature_tolerance": 1e-08
+            },
+            "L-BFGS": {
+              "curvature_damping": 0.2,
+              "curvature_policy": "Skip",
+              "curvature_restart": 1,
+              "curvature_tolerance": 1e-08,
+              "history_size": 6
+            },
+            "L-BFGS-B": {
+              "history_size": 6
+            },
+            "Newton": {
+              "force_psd_projection": false,
+              "reg_weight_inc": 10.0,
+              "reg_weight_max": 100000000.0,
+              "reg_weight_min": 1e-08,
+              "residual_tolerance": 1e-05,
+              "use_psd_projection": true,
+              "use_psd_projection_in_regularized": true
+            },
+            "StochasticADAM": {
+              "alpha": 0.001,
+              "beta_1": 0.9,
+              "beta_2": 0.999,
+              "epsilon": 1e-08,
+              "erase_component_probability": 0.3
+            },
+            "StochasticGradientDescent": {
+              "erase_component_probability": 0.3
+            },
+            "advanced": {
+              "apply_gradient_fd": "None",
+              "derivative_along_delta_x_tol": 1e-16,
+              "f_delta_step_tol": 100,
+              "f_delta_tol": 0.0,
+              "gradient_fd_eps": 1e-07,
+              "iteration_diagnostics": false,
+              "track_info": true
+            },
+            "allow_non_grad_convergence": false,
+            "allow_out_of_iterations": false,
+            "box_constraints": {
+              "bounds": [],
+              "max_change": -1
+            },
+            "first_grad_norm_tol": 1e-12,
+            "grad_norm_tol": 1e-10,
+            "iterations_per_strategy": 5,
+            "line_search": {
+              "Armijo": {
+                "c": 0.0001,
+                "roundoff_tolerance": 2.220446049250313e-16
+              },
+              "RobustArmijo": {
+                "delta_relative_tolerance": 0.1
+              },
+              "Wolfe": {
+                "approximate_wolfe_epsilon": 1e-06,
+                "c2": 0.9,
+                "growth_factor": 2.0,
+                "growth_limit": 16.0,
+                "max_evaluations": 20,
+                "max_objective_restarts": 2
+              },
+              "accept_energy_decrease_in_grad_mode": false,
+              "default_init_step_size": 1.0,
+              "max_step_size_iter": 30,
+              "max_step_size_iter_final": 100,
+              "method": "RobustArmijo",
+              "min_step_size": 1e-10,
+              "min_step_size_final": 1e-20,
+              "step_ratio": 0.5,
+              "use_grad_norm_tol": 1e-06
+            },
+            "max_iterations": 500,
+            "newton_decrement_tol": 0.0,
+            "norm_type": "L2",
+            "rel_grad_norm_tol": 1e-10,
+            "rel_x_delta_tol": 0.0,
+            "solver": "Newton",
+            "x_delta_tol": 0.0
+          },
+          "scaling": 2.0
+        },
+        "contact": {
+          "CCD": {
+            "broad_phase": "BVH",
+            "max_iterations": 1000000,
+            "resource_limits": {
+              "max_candidate_emissions": -1,
+              "max_cell_items": -1
+            },
+            "tolerance": 1e-06
+          },
+          "barrier_stiffness": "semi_implicit",
+          "dhat_epsilon_scale": 1e-09,
+          "friction_convergence_tol": 0.01,
+          "friction_iterations": 0,
+          "initial_barrier_stiffness": 1,
+          "semi_implicit": {
+            "band_statistic": "rms",
+            "clamped_contacts": "exclude_statistics",
+            "coefficient_identity": "parent",
+            "collapse_exclude_born": false,
+            "collapse_guard_basis": "pair",
+            "collapse_guard_partial": false,
+            "collapse_responsiveness_veto": false,
+            "conditioning_cap": 1000.0,
+            "constraint_floor": 0,
+            "continuation_max_ratio": 0.0,
+            "controller_interval": 30,
+            "force_band_hysteresis": 0.025,
+            "force_band_interval": 10,
+            "force_band_lower": 0.35,
+            "force_band_max_factor": 4.0,
+            "force_band_upper": 0.5,
+            "force_continuation": true,
+            "friction_lag": "realized_force",
+            "gap_floor": 0,
+            "gradient_balance_dofs": "all",
+            "initial_trim_cosine": 0.8,
+            "initial_trim_estimate": false,
+            "initial_trim_estimate_scope": "step",
+            "initial_trim_max_factor": 4096.0,
+            "kappa_min": 0.0,
+            "kappa_spread": 10000.0,
+            "refresh_interval": 0,
+            "restart": {
+              "alpha_basis": "absolute",
+              "alpha_threshold": 0.01,
+              "enabled": true,
+              "feasible_ratio_threshold": 0.999,
+              "max_restarts": 200,
+              "min_iterations": 5,
+              "patience": 5,
+              "soft_iteration_limit": 100,
+              "stall_trim_factor": 2.0
+            },
+            "trial_displacement_cap": 50.0,
+            "trim_factor": 2.0,
+            "trim_lower": 0.5,
+            "trim_max": 4294967296.0,
+            "trim_min": 2.3283064365386963e-10,
+            "trim_reversal_limit": 0,
+            "trim_step_excursion": 0,
+            "trim_upper": 0.9
+          },
+          "tangential_adhesion_iterations": 1
+        },
+        "linear": {
+          "AMGCL": {
+            "precond": {
+              "class": "amg",
+              "coarsening": {
+                "aggr": {
+                  "eps_strong": 0
+                },
+                "estimate_spectral_radius": true,
+                "relax": 1,
+                "type": "smoothed_aggregation"
+              },
+              "direct_coarse": false,
+              "max_levels": 6,
+              "ncycle": 2,
+              "relax": {
+                "degree": 16,
+                "higher": 2,
+                "lower": 0.008333333333,
+                "power_iters": 100,
+                "scale": true,
+                "type": "chebyshev"
+              }
+            },
+            "solver": {
+              "maxiter": 1000,
+              "tol": 1e-10,
+              "type": "cg"
+            }
+          },
+          "CPUHybrid": {
+            "absolute_tolerance": 0,
+            "additive_mode": false,
+            "conditioning_threshold": 100,
+            "decompose_subdomains": true,
+            "expand_subdomains": true,
+            "gmm_jump_threshold": 10.0,
+            "gmm_tol": 0.001,
+            "max_gmm_iterations": 20,
+            "max_iter": 10000,
+            "max_subdomain_size": 1000000000,
+            "min_subdomain_size": 3,
+            "relative_tolerance": 1e-10,
+            "theta": 0.5
+          },
+          "Eigen::BiCGSTAB": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::ConjugateGradient": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::DGMRES": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::GMRES": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::LeastSquaresConjugateGradient": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "Eigen::MINRES": {
+            "max_iter": 1000,
+            "tolerance": 1e-12
+          },
+          "GPUHybrid": {
+            "absolute_tolerance": 0,
+            "additive_mode": false,
+            "conditioning_threshold": 100,
+            "decompose_subdomains": true,
+            "expand_subdomains": true,
+            "gmm_jump_threshold": 10.0,
+            "gmm_tol": 0.001,
+            "max_gmm_iterations": 20,
+            "max_iter": 10000,
+            "max_subdomain_size": 1000000000,
+            "min_subdomain_size": 3,
+            "relative_tolerance": 1e-10,
+            "theta": 0.5
+          },
+          "Hypre": {
+            "dimension": 0,
+            "interp_rbms": false,
+            "max_iter": 1000,
+            "nodal_coarsening": false,
+            "pre_max_iter": 1,
+            "theta": 0.5,
+            "tolerance": 1e-10,
+            "use_gpu": false
+          },
+          "MAS": {
+            "absolute_tolerance": 1e-08,
+            "lazy_partitioning": true,
+            "max_iter": 10000,
+            "relative_tolerance": 0.0001,
+            "use_preconditioned_residual_norm": false
+          },
+          "Pardiso": {
+            "mtype": 11
+          },
+          "enable_overwrite_solver": false,
+          "precond": "Eigen::DiagonalPreconditioner",
+          "solver": "Eigen::AccelerateLDLT"
+        },
+        "max_threads": 0,
+        "nonlinear": {
+          "ADAM": {
+            "alpha": 0.001,
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "epsilon": 1e-08
+          },
+          "BFGS": {
+            "curvature_damping": 0.2,
+            "curvature_policy": "Skip",
+            "curvature_restart": 1,
+            "curvature_tolerance": 1e-08
+          },
+          "L-BFGS": {
+            "curvature_damping": 0.2,
+            "curvature_policy": "Skip",
+            "curvature_restart": 1,
+            "curvature_tolerance": 1e-08,
+            "history_size": 6
+          },
+          "L-BFGS-B": {
+            "history_size": 6
+          },
+          "Newton": {
+            "force_psd_projection": false,
+            "reg_weight_inc": 10.0,
+            "reg_weight_max": 100000000.0,
+            "reg_weight_min": 1e-08,
+            "residual_tolerance": 1e-05,
+            "use_psd_projection": true,
+            "use_psd_projection_in_regularized": true
+          },
+          "StochasticADAM": {
+            "alpha": 0.001,
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "epsilon": 1e-08,
+            "erase_component_probability": 0.3
+          },
+          "StochasticGradientDescent": {
+            "erase_component_probability": 0.3
+          },
+          "advanced": {
+            "apply_gradient_fd": "None",
+            "derivative_along_delta_x_tol": 1e-16,
+            "f_delta_step_tol": 100,
+            "f_delta_tol": 0.0,
+            "gradient_fd_eps": 1e-07,
+            "iteration_diagnostics": false,
+            "track_info": true
+          },
+          "allow_non_grad_convergence": false,
+          "allow_out_of_iterations": false,
+          "box_constraints": {
+            "bounds": [],
+            "max_change": -1
+          },
+          "first_grad_norm_tol": 1e-12,
+          "grad_norm_tol": 1e-10,
+          "iterations_per_strategy": 5,
+          "line_search": {
+            "Armijo": {
+              "c": 0.0001,
+              "roundoff_tolerance": 2.220446049250313e-16
+            },
+            "RobustArmijo": {
+              "delta_relative_tolerance": 0.1
+            },
+            "Wolfe": {
+              "approximate_wolfe_epsilon": 1e-06,
+              "c2": 0.9,
+              "growth_factor": 2.0,
+              "growth_limit": 16.0,
+              "max_evaluations": 20,
+              "max_objective_restarts": 2
+            },
+            "accept_energy_decrease_in_grad_mode": false,
+            "default_init_step_size": 1.0,
+            "max_step_size_iter": 30,
+            "max_step_size_iter_final": 100,
+            "method": "RobustArmijo",
+            "min_step_size": 1e-10,
+            "min_step_size_final": 1e-20,
+            "step_ratio": 0.5,
+            "use_grad_norm_tol": 1e-06
+          },
+          "max_iterations": 500,
+          "newton_decrement_tol": 0.0,
+          "norm_type": "L2",
+          "rel_grad_norm_tol": 1e-10,
+          "rel_x_delta_tol": 0.0,
+          "solver": "Newton",
+          "x_delta_tol": 0.0
+        },
+        "rayleigh_damping": []
+      },
+      "space": {
+        "advanced": {
+          "B": 3,
+          "bc_method": "sample",
+          "count_flipped_els": true,
+          "count_flipped_els_continuous": false,
+          "discr_order_max": 4,
+          "force_no_ref_for_harmonic": false,
+          "h1_formula": false,
+          "integral_constraints": 2,
+          "isoparametric": false,
+          "mass_quadrature_order": -1,
+          "n_boundary_samples": -1,
+          "n_harmonic_samples": 10,
+          "quadrature_order": -1,
+          "use_corner_quadrature": false,
+          "use_particle_advection": false
+        },
+        "basis_type": "Lagrange",
+        "discr_order": [
+          {
+            "fe_space": -1,
+            "id": 1001,
+            "order": 1
+          },
+          {
+            "fe_space": -1,
+            "id": 1002,
+            "order": 1
+          }
+        ],
+        "discr_orderq": 1,
+        "poly_basis_type": "MFSHarmonic",
+        "remesh": {
+          "collapse": {
+            "abs_max_edge_length": 1e+100,
+            "acceptance_tolerance": -1e-08,
+            "culling_threshold": 0.01,
+            "enabled": true,
+            "max_depth": 3,
+            "rel_max_edge_length": 1
+          },
+          "enabled": false,
+          "local_relaxation": {
+            "local_mesh_n_ring": 2,
+            "local_mesh_rel_area": 0.01,
+            "max_nl_iterations": 1
+          },
+          "smooth": {
+            "acceptance_tolerance": -1e-08,
+            "enabled": false,
+            "max_iters": 1
+          },
+          "split": {
+            "acceptance_tolerance": 0.001,
+            "culling_threshold": 0.95,
+            "enabled": true,
+            "max_depth": 3,
+            "min_edge_length": 1e-06
+          },
+          "swap": {
+            "acceptance_tolerance": -1e-08,
+            "enabled": false,
+            "max_depth": 3
+          },
+          "type": "physics"
+        },
+        "use_p_ref": false
+      },
+      "tests": {
+        "err_h1": 0,
+        "err_h1_semi": 0,
+        "err_l2": 0,
+        "err_linf": 0,
+        "err_linf_grad": 0,
+        "err_lp": 0,
+        "margin": 1e-05,
+        "time_steps": 1
+      },
+      "time": {
+        "dt": 1.0,
+        "integrator": "ImplicitEuler",
+        "quasistatic": true,
+        "t0": 0.0,
+        "tend": 1.0,
+        "time_steps": 1
+      },
+      "units": {
+        "characteristic_length": 1,
+        "length": "m",
+        "mass": "kg",
+        "temperature": "K",
+        "time": "s"
+      }
+    },
+    "effective_scope": "The input after `common` expansion, defaults and the command-line overrides, as the solver used it; hashed as the compact sorted-key serialization",
+    "effective_sha256": "7303f343251d53eaee9f5b7cd2e45f05c5e1b7fae815cda53aafcc5ba93926bf",
+    "effective_sha256_without_paths": "5cf7478d0830efec336c86e224e073439333da695bec343af487b0f28702502a",
+    "effective_sha256_without_paths_scope": "The same hash with root_path and output/directory removed",
+    "file": {
+      "path": "/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input/params.json",
+      "sha256": "1935d72de709a62d39e844943ff024dbbe044bf35c587a12ad115b0f8431508c",
+      "size_bytes": 9340
+    },
+    "referenced_files": [
+      {
+        "path": "/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input/mesh_polyfem.msh",
+        "pointer": "/geometry/0/mesh",
+        "sha256": "0851e4097d14c8f249d2e191f39d5d3bdfc8e07b7a042a0b0148943a8047d81b",
+        "size_bytes": 68174,
+        "value": "mesh_polyfem.msh"
+      },
+      {
+        "path": "/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input/surface_sidesets1_tri.txt",
+        "pointer": "/geometry/0/surface_selection/0/file",
+        "sha256": "5609b5c27d44ec8ff7c05e042ec93634713a24e4548c86641eea2b502abae48d",
+        "size_bytes": 2635,
+        "value": "surface_sidesets1_tri.txt"
+      },
+      {
+        "path": "/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input/volumes1.txt",
+        "pointer": "/geometry/0/volume_selection",
+        "sha256": "979642dd91e6a29bf964e3e93affe2b186ed19f75ff013c5828dd4dbffa8934e",
+        "size_bytes": 5515,
+        "value": "volumes1.txt"
+      }
+    ],
+    "root_path": "",
+    "units": {
+      "characteristic_length": 1,
+      "length": "m",
+      "mass": "kg",
+      "temperature": "K",
+      "time": "s"
+    }
+  },
+  "libraries": {
+    "eigen": "3.5.0",
+    "nlohmann_json": "3.12.0",
+    "spdlog": "1.13.0",
+    "tbb": "2021.9",
+    "tight_inclusion": "1.1.0"
+  },
+  "process": {
+    "command_line": [
+      "/Users/stevenabramowitch/Downloads/fable_polyfem/polyfem/build/PolyFEM_bin",
+      "-j",
+      "/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input/params.json",
+      "-o",
+      "../output/",
+      "--log_level",
+      "2"
+    ],
+    "executable": {
+      "modified": "2026-11-22T03:54:53Z",
+      "path": "/Users/stevenabramowitch/Downloads/fable_polyfem/polyfem/build/PolyFEM_bin",
+      "sha256": "bab81e87925b71dca952527f748768cc401b1c410c834e3a1b8b28f4c28661bd",
+      "size_bytes": 46838104
+    },
+    "pid": 14320,
+    "platform": {
+      "hardware_concurrency": 18,
+      "machine": "arm64",
+      "release": "25.6.0",
+      "system": "Darwin",
+      "version": "Darwin Kernel Version 25.6.0: Mon Oct 12 00:41:41 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_T6050"
+    },
+    "threads": {
+      "accelerate": {
+        "VECLIB_MAXIMUM_THREADS": null,
+        "source": "unlimited"
+      },
+      "backend": "TBB",
+      "effective": 18,
+      "hardware_concurrency": 18,
+      "requested_max_threads": 0,
+      "scope": "The parallel-for limit (tbb::global_control), which the IPC toolkit follows, Eigen's thread count and, on Apple builds, Accelerate's own threads through VECLIB_MAXIMUM_THREADS unless preset (see accelerate; Accelerate is bitwise reproducible only at one thread). Other libraries' own threading and an external OMP/TBB environment setting are not read"
+    },
+    "working_directory": "/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/file/input"
+  },
+  "producer": {
+    "asset": "stevenabramowitch::dev::PolyFEM::2.0 (object_stevenabramowitch.dev.PolyFEM.2.0.hdanc)",
+    "asset_sha256": "94fab7898e65c12843043c8941644dce62d6f75bdafabac321fb37e7b4390aa8",
+    "asset_version": "",
+    "exported_at": "2026-11-29T21:40:22Z",
+    "producer": "houdini",
+    "producer_version": "22.0.508",
+    "scene": "/Users/stevenabramowitch/Downloads/wildmeshing/untitled.hip"
+  },
+  "run_id": "2026-11-29T21:40:22Z-14320-5950cb18",
+  "schema": "polyfem.run-manifest",
+  "solver": {
+    "contact": {
+      "mode": "disabled"
+    },
+    "linear": {
+      "available_solvers": [
+        "Eigen::SimplicialLDLT",
+        "Eigen::SparseLU",
+        "Eigen::SparseQR",
+        "Eigen::AccelerateLLT",
+        "Eigen::AccelerateLDLT",
+        "Eigen::CholmodSupernodalLLT",
+        "Eigen::CholmodDecomposition",
+        "Eigen::CholmodSimplicialLLT",
+        "Eigen::CholmodSimplicialLDLT",
+        "Eigen::UmfPackLU",
+        "Eigen::SPQR",
+        "CPUHybrid",
+        "Hypre",
+        "Eigen::LeastSquaresConjugateGradient",
+        "Eigen::DGMRES",
+        "Eigen::ConjugateGradient",
+        "Eigen::BiCGSTAB",
+        "Eigen::GMRES",
+        "Eigen::MINRES",
+        "Eigen::PartialPivLU",
+        "Eigen::FullPivLU",
+        "Eigen::HouseholderQR",
+        "Eigen::ColPivHouseholderQR",
+        "Eigen::FullPivHouseholderQR",
+        "Eigen::CompleteOrthogonalDecomposition",
+        "Eigen::LLT",
+        "Eigen::LDLT"
+      ],
+      "precond": "Eigen::DiagonalPreconditioner",
+      "solver": "Eigen::AccelerateLDLT"
+    },
+    "model": {
+      "contact": "disabled"
+    },
+    "nonlinear": {
+      "line_search": "RobustArmijo",
+      "solver": "Newton"
+    }
+  },
+  "started_at": "2026-11-29T21:40:22Z",
+  "steps": [
+    {
+      "al_stagnation": null,
+      "contact": null,
+      "error": null,
+      "lagging": {
+        "state": "not applicable"
+      },
+      "outcome": "accepted",
+      "phase": "returned_endpoint",
+      "stall_retunes": 0,
+      "step": 1,
+      "subsolves": [
+        {
+          "energy": 1.1188535468777723,
+          "gradNorm": 1.2385758468809015e-06,
+          "iterations": 3,
+          "outcome": "converged",
+          "restarts": 0,
+          "status": 5,
+          "termination_reason": "Gradient vector norm too small",
+          "type": "rc",
+          "unchanged_restarts": 0
+        }
+      ],
+      "termination": {
+        "iterations": 3,
+        "outcome": "converged",
+        "restarts": 0,
+        "status": 5,
+        "termination_reason": "Gradient vector norm too small",
+        "unchanged_restarts": 0
+      },
+      "time": 1.0,
+      "wall_seconds": 0.012244875
+    }
+  ],
+  "steps_scope": "One record per solve_tensor_nonlinear call (step 0 is the static or initial solve), written at the RB-04 recording boundary for every outcome; a run that stops before its first solve has no step",
+  "version": 1
+}

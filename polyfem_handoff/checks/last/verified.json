@@ -1,0 +1,49 @@
+{
+  "volumes": {
+    "1": 0.5,
+    "2": 0.99999879916264
+  },
+  "shared_faces": 36,
+  "shared_area": 1.0,
+  "plane_x": 0,
+  "raw_points": 2029,
+  "retained": 298,
+  "removed": 1731,
+  "tets": 1119,
+  "entities": {
+    "1": 469,
+    "2": 650
+  },
+  "gmsh_entities": {
+    "1": 469,
+    "2": 650
+  },
+  "file": {
+    "headers": [
+      "Gmsh physical group 1, 469 elements.",
+      "Gmsh physical group 2, 650 elements."
+    ],
+    "material_E": {
+      "1001": 10000.0,
+      "1002": 20000.0
+    },
+    "physical_to_body": {
+      "1": 1001,
+      "2": 1002
+    }
+  },
+  "sop": {
+    "headers": [
+      "Gmsh physical group 1, 469 elements.",
+      "Gmsh physical group 2, 650 elements."
+    ],
+    "material_E": {
+      "1001": 10000.0,
+      "1002": 20000.0
+    },
+    "physical_to_body": {
+      "1": 1001,
+      "2": 1002
+    }
+  }
+}

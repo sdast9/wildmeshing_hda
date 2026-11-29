@@ -1,0 +1,750 @@
+"""fTetWild HDA v7 — PythonModule.
+
+Handles exporting input surfaces, building fTetWild command lines and CSG
+trees for any number of inputs, running fTetWild in the background (or
+blocking), and parsing Gmsh 2.2 MSH output (binary and ASCII) without any
+third-party dependency beyond numpy (bundled with Houdini).
+"""
+
+import json
+import os
+import platform
+import shlex
+import subprocess
+import sys
+import time
+
+import hou
+
+# ---------------------------------------------------------------------------
+# Process registry (module-level, shared across nodes of this type)
+# ---------------------------------------------------------------------------
+
+_PROCS = {}          # node.path() -> {"proc": Popen, "start": float, "log": str}
+_CALLBACK_ON = [False]
+
+
+# ---------------------------------------------------------------------------
+# Paths and small helpers
+# ---------------------------------------------------------------------------
+
+def _work_dir(node):
+    d = node.evalParm("work_dir")
+    if not d:
+        d = os.path.join(os.path.dirname(hou.hipFile.path()) or ".", "ftetwild")
+    return d
+
+
+def _basename(node):
+    b = node.evalParm("basename").strip()
+    return b or node.name()
+
+
+def _output_path(node):
+    return os.path.join(_work_dir(node), _basename(node) + ".msh")
+
+
+def _log_path(node):
+    return os.path.join(_work_dir(node), _basename(node) + ".log")
+
+
+def _input_obj_path(node, i):
+    return os.path.join(_work_dir(node), "%s_in%d.obj" % (_basename(node), i))
+
+
+def _csg_json_path(node):
+    return os.path.join(_work_dir(node), _basename(node) + "_csg.json")
+
+
+def _entity_path(node):
+    return os.path.join(_work_dir(node), _basename(node) + "_entity.npy")
+
+
+def _set_status(node, msg):
+    try:
+        node.parm("status").set(msg)
+    except hou.OperationFailed:
+        pass
+
+
+def _msg(text, severity=hou.severityType.Message):
+    """Show a message without blocking non-UI sessions."""
+    if hou.isUIAvailable():
+        hou.ui.displayMessage(text, severity=severity)
+    else:
+        print("[fTetWild] %s" % text)
+
+
+def _connected_inputs(node):
+    """Connected input nodes with their connector indices, in order."""
+    return [(i, inp) for i, inp in enumerate(node.inputs()) if inp is not None]
+
+
+def find_binary(node):
+    """Return the fTetWild binary path, checking the parm then common spots."""
+    p = node.evalParm("tetwild_bin")
+    if p and os.path.isfile(p):
+        return p
+    candidates = [
+        os.path.expanduser("~/Downloads/wildmeshing/fTetWild/build/FloatTetwild_bin"),
+        os.path.expanduser("~/fTetWild/build/FloatTetwild_bin"),
+        "/usr/local/bin/FloatTetwild_bin",
+        "/opt/homebrew/bin/FloatTetwild_bin",
+    ]
+    if platform.system() == "Windows":
+        candidates = [c + ".exe" for c in candidates]
+    for c in candidates:
+        if os.path.isfile(c):
+            return c
+    return None
+
+
+# ---------------------------------------------------------------------------
+# CSG tree construction
+# ---------------------------------------------------------------------------
+
+def _fold(op, files):
+    """Left-fold a list of mesh files into a nested fTetWild CSG tree."""
+    tree = files[0]
+    for f in files[1:]:
+        tree = {"operation": op, "left": tree, "right": f}
+    return tree
+
+
+def build_csg_tree(node, files):
+    """Build the CSG tree dict for the given exported input files.
+
+    Returns None when no CSG should be used (single input or mode 'none').
+    """
+    mode = node.parm("csg_mode").evalAsString()
+    if mode == "none" or len(files) < 2:
+        return None
+
+    if mode == "union" or mode == "intersection":
+        return _fold(mode, files)
+
+    if mode == "difference":
+        # first minus everything else: a - (b u c u ...)
+        if len(files) == 2:
+            return {"operation": "difference", "left": files[0], "right": files[1]}
+        return {"operation": "difference",
+                "left": files[0],
+                "right": _fold("union", files[1:])}
+
+    if mode == "perinput":
+        nops = node.evalParm("csg_ops")
+        tree = files[0]
+        for k, f in enumerate(files[1:]):
+            if k < nops:
+                op = node.parm("csg_op%d" % (k + 2)).evalAsString()
+            else:
+                op = "union"
+            tree = {"operation": op, "left": tree, "right": f}
+        return tree
+
+    if mode == "custom":
+        text = node.evalParm("csg_json")
+        for i, f in enumerate(files):
+            text = text.replace("{%d}" % i, f)
+        try:
+            return json.loads(text)
+        except ValueError as e:
+            raise hou.Error("Custom CSG JSON is not valid JSON: %s" % e)
+
+    return None
+
+
+def sync_csg_ops(kwargs):
+    """Set the per-input operation count to match connected inputs."""
+    node = kwargs["node"]
+    n = len(_connected_inputs(node))
+    node.parm("csg_ops").set(max(0, n - 1))
+
+
+# ---------------------------------------------------------------------------
+# Command assembly and execution
+# ---------------------------------------------------------------------------
+
+def _audit_obj(path, label, fix_orientation):
+    """Check an exported .obj for inward orientation and open boundaries.
+
+    fTetWild's CSG classification keeps tets with winding number > 0.5
+    against the raw input files, so an inward-oriented (negative signed
+    volume) surface makes every boolean come back empty. If
+    fix_orientation is set, such a file is rewritten with reversed faces
+    (a global flip, which preserves nested cavity shells).
+    """
+    import numpy as np
+    from collections import Counter
+
+    verts, tris = [], []
+    lines = open(path).read().splitlines()
+    for ln in lines:
+        if ln.startswith("v "):
+            verts.append([float(x) for x in ln.split()[1:4]])
+        elif ln.startswith("f "):
+            idx = [int(t.split("/")[0]) - 1 for t in ln.split()[1:]]
+            for k in range(1, len(idx) - 1):
+                tris.append((idx[0], idx[k], idx[k + 1]))
+    if not tris:
+        return
+
+    V = np.array(verts)
+    F = np.array(tris)
+    volume = float(np.einsum("ij,ij->i", V[F[:, 0]],
+                             np.cross(V[F[:, 1]], V[F[:, 2]])).sum() / 6.0)
+
+    edge_use = Counter()
+    for a, b, c in tris:
+        for u, v in ((a, b), (b, c), (c, a)):
+            edge_use[(u, v) if u < v else (v, u)] += 1
+    borders = sum(1 for n in edge_use.values() if n == 1)
+    nonmanifold = sum(1 for n in edge_use.values() if n > 2)
+    if borders or nonmanifold:
+        print("[fTetWild] warning: %s is not watertight "
+              "(%d boundary edges, %d non-manifold edges). CSG may be "
+              "unreliable near these defects." % (label, borders, nonmanifold))
+
+    if volume < 0 and fix_orientation:
+        with open(path, "w") as f:
+            for ln in lines:
+                if ln.startswith("f "):
+                    f.write("f " + " ".join(reversed(ln.split()[1:])) + "\n")
+                else:
+                    f.write(ln + "\n")
+        print("[fTetWild] %s had inward-facing normals (signed volume %.3g); "
+              "flipped on export so CSG classifies correctly." % (label, volume))
+
+
+def _export_inputs(node):
+    """Save every connected input to an .obj in the work folder."""
+    files = []
+    fix = bool(node.evalParm("auto_orient"))
+    for i, inp in _connected_inputs(node):
+        path = _input_obj_path(node, i)
+        geo = inp.geometry()
+        if geo is None or len(geo.prims()) == 0:
+            raise hou.Error("Input %d (%s) has no primitives." % (i + 1, inp.path()))
+        geo.saveToFile(path)
+        _audit_obj(path, "input %d (%s)" % (i + 1, inp.name()), fix)
+        files.append(path)
+    return files
+
+
+def _build_argv(node, files, csg_path):
+    argv = [find_binary(node)]
+    if csg_path:
+        argv += ["--csg", csg_path]
+    else:
+        argv += ["-i", files[0]]
+    argv += ["-o", _output_path(node)]
+
+    argv += ["-e", str(node.evalParm("epsilon"))]
+    if node.evalParm("use_abs_length"):
+        argv += ["-a", str(node.evalParm("abs_edge_length"))]
+    else:
+        argv += ["-l", str(node.evalParm("ideal_edge_length"))]
+    argv += ["--stop-energy", str(node.evalParm("stop_energy"))]
+    argv += ["--level", str(node.evalParm("verbosity"))]
+
+    threads = node.evalParm("max_threads")
+    if threads > 0:
+        argv += ["--max-threads", str(threads)]
+
+    for parm, flag in (("skip_simplify", "--skip-simplify"),
+                       ("coarsen", "--coarsen"),
+                       ("manifold_surface", "--manifold-surface"),
+                       ("smooth_open_boundary", "--smooth-open-boundary")):
+        if node.evalParm(parm):
+            argv.append(flag)
+
+    filtering = node.parm("filtering").evalAsString()
+    if filtering == "floodfill":
+        argv.append("--use-floodfill")
+    elif filtering == "none":
+        argv.append("--disable-filtering")
+    else:
+        wn = node.parm("wn_mode").evalAsString()
+        if wn == "general":
+            argv.append("--use-general-wn")
+        elif wn == "input":
+            argv.append("--use-input-for-wn")
+
+    bg = node.evalParm("sizing_field")
+    if bg:
+        if not bg.endswith(".msh"):
+            raise hou.Error("Sizing field must be a .msh file.")
+        argv += ["--bg-mesh", bg]
+
+    extra = node.evalParm("additional_options").strip()
+    if extra:
+        argv += shlex.split(extra)
+    return argv
+
+
+def run(kwargs):
+    """Run fTetWild on the connected inputs."""
+    node = kwargs["node"]
+
+    if node.path() in _PROCS:
+        _msg("fTetWild is already running for this node. Cancel it first.",
+             hou.severityType.Warning)
+        return
+
+    binary = find_binary(node)
+    if not binary:
+        _msg("fTetWild binary not found. Set the 'fTetWild Binary' parameter "
+             "to your compiled FloatTetwild_bin.", hou.severityType.Error)
+        return
+
+    inputs = _connected_inputs(node)
+    if not inputs:
+        _msg("Connect at least one input surface.", hou.severityType.Error)
+        return
+
+    work = _work_dir(node)
+    try:
+        os.makedirs(work, exist_ok=True)
+    except OSError as e:
+        _msg("Cannot create work folder %s: %s" % (work, e), hou.severityType.Error)
+        return
+
+    # Stale output must not be mistaken for the new result.
+    out = _output_path(node)
+    for stale in (out, out + "__sf.obj", out + "_.csv", _entity_path(node)):
+        try:
+            os.remove(stale)
+        except OSError:
+            pass
+
+    _set_status(node, "Exporting inputs...")
+    try:
+        files = _export_inputs(node)
+        tree = build_csg_tree(node, files)
+        csg_path = None
+        if tree is not None:
+            csg_path = _csg_json_path(node)
+            with open(csg_path, "w") as f:
+                json.dump(tree, f, indent=2)
+        argv = _build_argv(node, files, csg_path)
+    except hou.Error as e:
+        _set_status(node, "Error: %s" % e)
+        _msg(str(e), hou.severityType.Error)
+        return
+
+    print("[fTetWild] " + " ".join(shlex.quote(a) for a in argv))
+
+    logpath = _log_path(node)
+    logfile = open(logpath, "w")
+    logfile.write(" ".join(argv) + "\n\n")
+    logfile.flush()
+    start = time.time()
+    proc = subprocess.Popen(argv, stdout=logfile, stderr=subprocess.STDOUT,
+                            cwd=work)
+
+    if node.evalParm("background") and hou.isUIAvailable():
+        _PROCS[node.path()] = {"proc": proc, "start": start,
+                               "log": logpath, "file": logfile}
+        _set_status(node, "Running...")
+        _ensure_callback()
+    else:
+        _set_status(node, "Running (blocking)...")
+        proc.wait()
+        logfile.close()
+        _finish(node, proc.returncode, start)
+
+
+def _ensure_callback():
+    if not _CALLBACK_ON[0]:
+        hou.ui.addEventLoopCallback(_poll)
+        _CALLBACK_ON[0] = True
+
+
+def _poll():
+    """Event-loop callback: watch running fTetWild processes."""
+    done = []
+    for path, info in list(_PROCS.items()):
+        node = hou.node(path)
+        if node is None:                      # node deleted while running
+            info["proc"].terminate()
+            info["file"].close()
+            done.append(path)
+            continue
+        rc = info["proc"].poll()
+        if rc is None:
+            _set_status(node, "Running... %ds" % int(time.time() - info["start"]))
+        else:
+            info["file"].close()
+            done.append(path)
+            _finish(node, rc, info["start"])
+    for path in done:
+        _PROCS.pop(path, None)
+    if not _PROCS and _CALLBACK_ON[0]:
+        hou.ui.removeEventLoopCallback(_poll)
+        _CALLBACK_ON[0] = False
+
+
+def _finish(node, returncode, start_time):
+    elapsed = time.time() - start_time
+    out = _output_path(node)
+    if returncode == 0 and os.path.isfile(out):
+        try:
+            classify_entities(node)
+        except Exception as e:
+            print("[fTetWild] entity classification failed: %s" % e)
+        _set_status(node, "Done in %.1fs" % elapsed)
+        print("[fTetWild] %s finished in %.1fs -> %s" % (node.name(), elapsed, out))
+        if node.evalParm("autoload") or not node.evalParm("background"):
+            reload_result({"node": node})
+    else:
+        _set_status(node, "Failed (exit %s) - see log" % returncode)
+        tail = ""
+        try:
+            with open(_log_path(node)) as f:
+                tail = "".join(f.readlines()[-15:])
+        except OSError:
+            pass
+        print("[fTetWild] FAILED (exit %s). Log tail:\n%s" % (returncode, tail))
+        if returncode not in (0, None) and hou.isUIAvailable():
+            _msg("fTetWild failed (exit %s).\n\nLog tail:\n%s" % (returncode, tail),
+                 hou.severityType.Error)
+
+
+def cancel(kwargs):
+    node = kwargs["node"]
+    info = _PROCS.pop(node.path(), None)
+    if info is None:
+        _set_status(node, "Idle (nothing to cancel)")
+        return
+    info["proc"].terminate()
+    try:
+        info["proc"].wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        info["proc"].kill()
+    info["file"].close()
+    _set_status(node, "Cancelled")
+    print("[fTetWild] cancelled %s" % node.path())
+
+
+def reload_result(kwargs):
+    """Bump the hidden version parm so the Python SOP recooks and reloads."""
+    node = kwargs["node"]
+    node.parm("result_version").set(node.evalParm("result_version") + 1)
+
+
+# ---------------------------------------------------------------------------
+# Per-input entity classification
+# ---------------------------------------------------------------------------
+
+def classify_entities(node):
+    """Assign each output tet to the input surface that contains it.
+
+    Computes winding numbers of tet centroids against every exported input
+    surface using Houdini's multithreaded Winding Number SOP in a temporary
+    hidden network, and writes a per-tet entity array (1-based input index,
+    0 = unclaimed) next to the output mesh. The loader picks it up.
+    """
+    import numpy as np
+
+    if not node.evalParm("compute_entity"):
+        return
+    inputs = _connected_inputs(node)
+    obj_files = [(i, _input_obj_path(node, i)) for i, _ in inputs]
+    obj_files = [(i, f) for i, f in obj_files if os.path.isfile(f)]
+    if len(obj_files) < 2:
+        return                       # single input: block-based Entity is fine
+
+    points, tet_blocks, _ = read_msh(_output_path(node))
+    if not tet_blocks:
+        return
+    tets = np.vstack(tet_blocks)
+    centroids = points[tets].mean(axis=1)
+
+    cpath = os.path.join(_work_dir(node), _basename(node) + "_centroids.bgeo")
+    cgeo = hou.Geometry()
+    cgeo.createPoints([tuple(p) for p in centroids.tolist()])
+    cgeo.saveToFile(cpath)
+
+    entity = np.zeros(len(centroids), dtype=np.int64)
+    last_wins = node.parm("entity_priority").evalAsString() == "last"
+
+    tmp = hou.node("/obj").createNode("geo", "__ftetwild_classify")
+    try:
+        fpts = tmp.createNode("file")
+        fpts.parm("file").set(cpath)
+        fsurf = tmp.createNode("file")
+        wn = tmp.createNode("windingnumber")
+        wn.setInput(0, fpts)
+        wn.setInput(1, fsurf)
+        for i, f in obj_files:
+            fsurf.parm("file").set(f)
+            vals = np.array(wn.geometry().pointFloatAttribValues("winding_number"))
+            inside = vals > 0.5
+            if last_wins:
+                entity[inside] = i + 1
+            else:
+                entity[inside & (entity == 0)] = i + 1
+    finally:
+        tmp.destroy()
+        try:
+            os.remove(cpath)
+        except OSError:
+            pass
+
+    np.save(_entity_path(node), entity)
+
+
+# ---------------------------------------------------------------------------
+# Housekeeping buttons
+# ---------------------------------------------------------------------------
+
+def show_log(kwargs):
+    node = kwargs["node"]
+    log = _log_path(node)
+    if not os.path.isfile(log):
+        _msg("No log file yet at %s" % log)
+        return
+    if platform.system() == "Darwin":
+        subprocess.Popen(["open", "-t", log])
+    elif platform.system() == "Windows":
+        os.startfile(log)
+    else:
+        subprocess.Popen(["xdg-open", log])
+
+
+def open_dir(kwargs):
+    node = kwargs["node"]
+    d = _work_dir(node)
+    if not os.path.isdir(d):
+        _msg("Work folder does not exist yet: %s" % d)
+        return
+    if platform.system() == "Darwin":
+        subprocess.Popen(["open", d])
+    elif platform.system() == "Windows":
+        os.startfile(d)
+    else:
+        subprocess.Popen(["xdg-open", d])
+
+
+def clear_files(kwargs):
+    """Delete files this node generated in the work folder."""
+    node = kwargs["node"]
+    out = _output_path(node)
+    targets = [out, out + "__sf.obj", out + "_.csv",
+               _csg_json_path(node), _log_path(node), _entity_path(node)]
+    targets += [_input_obj_path(node, i) for i in range(len(node.inputs()) or 1)]
+    removed = 0
+    for f in targets:
+        try:
+            os.remove(f)
+            removed += 1
+        except OSError:
+            pass
+    _set_status(node, "Deleted %d files" % removed)
+
+
+# ---------------------------------------------------------------------------
+# Gmsh MSH 2.2 reader (ASCII + binary), numpy-based
+# ---------------------------------------------------------------------------
+
+_NODES_PER_ELEM = {1: 2, 2: 3, 3: 4, 4: 4, 5: 8, 6: 6, 7: 5,
+                   8: 3, 9: 6, 10: 9, 11: 10, 15: 1}
+
+
+def read_msh(path):
+    """Read a Gmsh 2.2 file. Returns (points, tet_blocks, cell_data).
+
+    points     : (N,3) float64 numpy array
+    tet_blocks : list of (M,4) int arrays of point indices (0-based)
+    cell_data  : dict name -> (K,) float array over tets, or {}
+    """
+    import numpy as np
+
+    with open(path, "rb") as f:
+        data = f.read()
+
+    def line_after(pos):
+        end = data.index(b"\n", pos)
+        return data[pos:end].strip(), end + 1
+
+    if not data.startswith(b"$MeshFormat"):
+        raise hou.Error("%s is not a Gmsh MSH file." % path)
+    header, pos = line_after(data.index(b"\n") + 1)
+    parts = header.split()
+    version = parts[0].decode()
+    if not version.startswith("2"):
+        raise hou.Error("Unsupported MSH version %s (expected 2.2)." % version)
+    binary = parts[1] == b"1"
+    if binary:
+        pos += 4 + 1  # endianness int + newline
+
+    # --- Nodes ---
+    pos = data.index(b"$Nodes") ; _, pos = line_after(pos)
+    count_line, pos = line_after(pos)
+    n_nodes = int(count_line)
+    if binary:
+        rec = np.dtype([("tag", "<i4"), ("xyz", "<f8", (3,))])
+        arr = np.frombuffer(data, dtype=rec, count=n_nodes, offset=pos)
+        tags = arr["tag"].astype(np.int64)
+        points = np.array(arr["xyz"], dtype=np.float64)
+        pos += rec.itemsize * n_nodes
+    else:
+        end = data.index(b"$EndNodes", pos)
+        raw = np.array(data[pos:end].split(), dtype=np.float64).reshape(n_nodes, 4)
+        tags = raw[:, 0].astype(np.int64)
+        points = raw[:, 1:4]
+
+    remap = np.full(int(tags.max()) + 1, -1, dtype=np.int64)
+    remap[tags] = np.arange(n_nodes)
+
+    # --- Elements ---
+    pos = data.index(b"$Elements") ; _, pos = line_after(pos)
+    count_line, pos = line_after(pos)
+    n_elems = int(count_line)
+    tet_blocks = []
+    tet_tags = []
+    if binary:
+        seen = 0
+        while seen < n_elems:
+            etype, nblk, ntags = np.frombuffer(data, "<i4", 3, pos)
+            pos += 12
+            npn = _NODES_PER_ELEM.get(int(etype))
+            if npn is None:
+                raise hou.Error("Unsupported MSH element type %d." % etype)
+            reclen = 1 + ntags + npn
+            block = np.frombuffer(data, "<i4", int(nblk) * reclen, pos)
+            block = block.reshape(int(nblk), reclen)
+            pos += int(nblk) * reclen * 4
+            if etype == 4:
+                tet_blocks.append(remap[block[:, 1 + ntags:]])
+                tet_tags.append(block[:, 0].astype(np.int64))
+            seen += int(nblk)
+    else:
+        end = data.index(b"$EndElements", pos)
+        cur_type = None
+        cur_rows = []
+        for ln in data[pos:end].splitlines():
+            vals = ln.split()
+            if not vals:
+                continue
+            etype = int(vals[1])
+            if etype == 4:
+                ntags = int(vals[2])
+                if cur_type != 4:
+                    cur_rows = []
+                    cur_type = 4
+                    tet_blocks.append(cur_rows)
+                    tet_tags.append([])
+                cur_rows.append([int(v) for v in vals[3 + ntags:]])
+                tet_tags[-1].append(int(vals[0]))
+            else:
+                cur_type = etype
+        tet_blocks = [remap[np.array(b, dtype=np.int64)] for b in tet_blocks]
+        tet_tags = [np.array(t, dtype=np.int64) for t in tet_tags]
+
+    # --- ElementData (e.g. fTetWild's per-tet "color"/quality scalar) ---
+    cell_data = {}
+    dpos = data.find(b"$ElementData")
+    if dpos >= 0 and tet_blocks:
+        _, p = line_after(dpos)
+        nstr, p = line_after(p)
+        name = b"data"
+        for _ in range(int(nstr)):
+            name, p = line_after(p)
+        name = name.strip(b'"').decode()
+        nreal, p = line_after(p)
+        for _ in range(int(nreal)):
+            _, p = line_after(p)
+        nint, p = line_after(p)
+        int_tags = []
+        for _ in range(int(nint)):
+            v, p = line_after(p)
+            int_tags.append(int(v))
+        ncomp = int_tags[1] if len(int_tags) > 1 else 1
+        nvals = int_tags[2] if len(int_tags) > 2 else 0
+        if ncomp == 1 and nvals:
+            if binary:
+                rec = np.dtype([("tag", "<i4"), ("v", "<f8")])
+                arr = np.frombuffer(data, dtype=rec, count=nvals, offset=p)
+                vtags, vals = arr["tag"].astype(np.int64), np.array(arr["v"])
+            else:
+                dend = data.index(b"$EndElementData", p)
+                raw = np.array(data[p:dend].split(), dtype=np.float64)
+                raw = raw.reshape(nvals, 2)
+                vtags, vals = raw[:, 0].astype(np.int64), raw[:, 1]
+            # map values onto tets by element tag
+            vmap = {}
+            for t, v in zip(vtags.tolist(), vals.tolist()):
+                vmap[t] = v
+            per_block = []
+            ok = True
+            for tt in tet_tags:
+                block_vals = [vmap.get(t) for t in tt.tolist()]
+                if any(v is None for v in block_vals):
+                    ok = False
+                    break
+                per_block.append(block_vals)
+            if ok:
+                cell_data[name] = per_block
+
+    return points, tet_blocks, cell_data
+
+
+# ---------------------------------------------------------------------------
+# Geometry construction (called from PythonCook)
+# ---------------------------------------------------------------------------
+
+def load_result(node, geo):
+    """Fill `geo` from the node's fTetWild output. Called by PythonCook."""
+    node.evalParm("result_version")   # cook dependency on the version bump
+    out = _output_path(node)
+    load_what = node.parm("load_what").evalAsString()
+
+    if load_what == "surface":
+        sf = out + "__sf.obj"
+        if not os.path.isfile(sf):
+            return False
+        tmp = hou.Geometry()
+        tmp.loadFromFile(sf)
+        geo.clear()
+        geo.merge(tmp)
+        return True
+
+    if not os.path.isfile(out):
+        return False
+
+    points, tet_blocks, cell_data = read_msh(out)
+
+    geo.clear()
+    pts = geo.createPoints([tuple(p) for p in points.tolist()])
+
+    make_tet = geo.createTetrahedronInPlace
+    geo.addAttrib(hou.attribType.Prim, "Entity", 0)
+
+    entity_vals = []
+    for bi, block in enumerate(tet_blocks):
+        rows = block.tolist()
+        for r in rows:
+            # MSH node order -> Houdini tet winding (outward faces)
+            make_tet(pts[r[1]], pts[r[2]], pts[r[3]], pts[r[0]])
+        entity_vals.extend([bi + 1] * len(rows))
+
+    # Per-input classification sidecar (written after CSG runs) overrides
+    # the MSH block index, giving each input surface a distinct entity.
+    epath = _entity_path(node)
+    if os.path.isfile(epath):
+        import numpy as np
+        ent = np.load(epath)
+        if len(ent) == len(entity_vals):
+            entity_vals = [int(v) for v in ent.tolist()]
+    geo.setPrimIntAttribValues("Entity", entity_vals)
+
+    if node.evalParm("import_quality") and cell_data:
+        for name, per_block in cell_data.items():
+            attr = "quality" if name == "color" else name
+            flat = [v for block in per_block for v in block]
+            if len(flat) == geo.intrinsicValue("primitivecount"):
+                geo.addAttrib(hou.attribType.Prim, attr, 0.0)
+                geo.setPrimFloatAttribValues(attr, flat)
+
+    return True

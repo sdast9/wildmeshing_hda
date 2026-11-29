@@ -1,0 +1,14 @@
+Operator:     fTetwild
+Label:        fTetWild
+Path:         oplib:/Sop/fTetwild?Sop/fTetwild
+Icon:         MISC_python
+Table:        Sop
+License:      
+Extra:        
+User:         
+Inputs:       1 to 64
+Subnet:       false
+Python:       true
+Empty:        false
+Modified:     Thu Jul 16 17:20:00 2026
+

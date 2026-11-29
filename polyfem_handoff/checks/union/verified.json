@@ -1,0 +1,53 @@
+{
+  "volumes": {
+    "1": 1.0,
+    "2": 0.5
+  },
+  "shared_faces": 50,
+  "shared_area": 1.0,
+  "plane_x": 0.5,
+  "raw_points": 1996,
+  "retained": 293,
+  "removed": 1703,
+  "tets": 1103,
+  "entities": {
+    "1": 721,
+    "2": 382
+  },
+  "gmsh_entities": {
+    "1": 402,
+    "2": 701
+  },
+  "file": {
+    "headers": [
+      "Gmsh physical group 1, 721 elements.",
+      "Gmsh physical group 2, 382 elements."
+    ],
+    "material_E": {
+      "1001": 10000.0,
+      "1002": 20000.0
+    },
+    "physical_to_body": {
+      "1": 1001,
+      "2": 1002
+    },
+    "solve_exit": 0,
+    "run_status": "Completed in 0 s, 1 time steps (exit status 0). Press Open Results to view it."
+  },
+  "sop": {
+    "headers": [
+      "Gmsh physical group 1, 721 elements.",
+      "Gmsh physical group 2, 382 elements."
+    ],
+    "material_E": {
+      "1001": 10000.0,
+      "1002": 20000.0
+    },
+    "physical_to_body": {
+      "1": 1001,
+      "2": 1002
+    },
+    "solve_exit": 0,
+    "run_status": "Completed in 0 s, 1 time steps (exit status 0). Press Open Results to view it."
+  }
+}

@@ -1,0 +1,22 @@
+# Independent upstream checkout and its local build.
+/fTetWild/
+
+# Local editor state and Houdini autosaves.
+.DS_Store
+/.claude/.cc-writes/
+/test_case/backup/
+__pycache__/
+
+# Local research fixtures and generated mesher/solver output.
+/test_case/
+/polyfem_handoff/guards/
+/polyfem_handoff/roundtrip/
+/polyfem_handoff/reference/control/
+/polyfem_handoff/reference/saved-rerun/
+/polyfem_handoff/checks/**/*
+!/polyfem_handoff/checks/**/
+!/polyfem_handoff/checks/*/verified.json
+!/polyfem_handoff/checks/union/mesh_polyfem.msh
+!/polyfem_handoff/checks/union/file/output/log.txt
+!/polyfem_handoff/checks/union/sop/output/log.txt
+!/polyfem_handoff/checks/union/file/output/run-manifest.json

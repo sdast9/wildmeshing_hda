@@ -1,0 +1,423 @@
+# Dialog script for fTetwild
+# fTetWild interface v7 — multi-input CSG, background execution, native MSH loading
+
+{
+    name	fTetwild
+    script	fTetwild
+    label	fTetWild
+
+    help {
+	""
+    }
+
+    inputlabel	1	"Surface 1 (base / CSG left)"
+    inputlabel	2	"Surface 2"
+    inputlabel	3	"Surface 3"
+    inputlabel	4	"Surface 4"
+    inputlabel	5	"Surface 5"
+    inputlabel	6	"Surface 6"
+    inputlabel	7	"Surface 7"
+    inputlabel	8	"Surface 8"
+    inputlabel	9	"Surface 9"
+    inputlabel	10	"Surface 10"
+    outputlabel	1	"Tet Mesh"
+
+    group {
+        name    "fldr_run"
+        label   "Run"
+
+        parm {
+            name    "tetwild_bin"
+            label   "fTetWild Binary"
+            type    file
+            default { "/Users/stevenabramowitch/Downloads/wildmeshing/fTetWild/build/FloatTetwild_bin" }
+            parmtag { "filechooser_mode" "read" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "work_dir"
+            label   "Work Folder"
+            type    directory
+            default { "$HIP/ftetwild" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "basename"
+            label   "File Basename"
+            type    string
+            default { "$OS" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "run"
+            label   "Run fTetWild"
+            type    button
+            joinnext
+            default { "0" }
+            parmtag { "script_callback" "hou.phm().run(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "cancel"
+            label   "Cancel"
+            type    button
+            joinnext
+            default { "0" }
+            parmtag { "script_callback" "hou.phm().cancel(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "reload"
+            label   "Reload Result"
+            type    button
+            default { "0" }
+            parmtag { "script_callback" "hou.phm().reload_result(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "show_log"
+            label   "View Log"
+            type    button
+            joinnext
+            default { "0" }
+            parmtag { "script_callback" "hou.phm().show_log(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "open_dir"
+            label   "Open Work Folder"
+            type    button
+            joinnext
+            default { "0" }
+            parmtag { "script_callback" "hou.phm().open_dir(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "clear_files"
+            label   "Delete Generated Files"
+            type    button
+            default { "0" }
+            parmtag { "script_callback" "hou.phm().clear_files(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "status"
+            label   "Status"
+            type    string
+            default { "Idle" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "background"
+            label   "Run in Background"
+            type    toggle
+            default { "1" }
+            help    "Run fTetWild without blocking Houdini. The node reloads automatically when meshing finishes."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "autoload"
+            label   "Load Result When Finished"
+            type    toggle
+            default { "1" }
+            disablewhen "{ background == 0 }"
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "result_version"
+            label   "Result Version"
+            type    integer
+            invisible
+            default { "0" }
+            range   { 0 10 }
+            parmtag { "script_callback_language" "python" }
+        }
+    }
+
+    group {
+        name    "fldr_csg"
+        label   "CSG"
+
+        parm {
+            name    "csg_mode"
+            label   "Boolean Operation"
+            type    ordinal
+            default { "union" }
+            menu {
+                "none"          "None (First Input Only)"
+                "union"         "Union All Inputs"
+                "intersection"  "Intersect All Inputs"
+                "difference"    "Subtract Rest From First"
+                "perinput"      "Per-Input Operations"
+                "custom"        "Custom JSON Tree"
+            }
+            help    "How to combine multiple input surfaces into one tet mesh using fTetWild's exact CSG. With a single input, this is ignored."
+            parmtag { "script_callback_language" "python" }
+        }
+        multiparm {
+            name    "csg_ops"
+            label    "Per-Input Operations"
+            default 0
+            hidewhen "{ csg_mode != perinput }"
+            parmtag { "multistartoffset" "2" }
+
+            parm {
+                name    "csg_op#"
+                label   "Combine Input # By"
+                type    ordinal
+                default { "0" }
+                menu {
+                    "union"         "Union"
+                    "intersection"  "Intersect"
+                    "difference"    "Subtract"
+                }
+            }
+        }
+        parm {
+            name    "csg_sync"
+            label   "Match Operation Count To Inputs"
+            type    button
+            default { "0" }
+            hidewhen "{ csg_mode != perinput }"
+            parmtag { "script_callback" "hou.phm().sync_csg_ops(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "csg_json"
+            label   "CSG JSON Tree"
+            type    string
+            default { "{\"operation\": \"union\", \"left\": \"{0}\", \"right\": \"{1}\"}" }
+            hidewhen "{ csg_mode != custom }"
+            help    "A fTetWild CSG tree. Use {0}, {1}, ... to reference connected inputs; absolute mesh file paths are also allowed. Operations: union, intersection, difference; left/right may be nested trees."
+            parmtag { "editor" "1" }
+            parmtag { "editorlines" "8-20" }
+            parmtag { "script_callback_language" "python" }
+        }
+    }
+
+    group {
+        name    "fldr_mesh"
+        label   "Meshing"
+
+        parm {
+            name    "epsilon"
+            label   "Envelope (epsilon)"
+            type    log
+            default { "0.001" }
+            range   { 1e-05 0.1 }
+            help    "Envelope size relative to the bounding-box diagonal (-e). Smaller values track the input surface more faithfully but mesh more slowly."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "use_abs_length"
+            label   "Use Absolute Edge Length"
+            type    toggle
+            default { "0" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "ideal_edge_length"
+            label   "Ideal Edge Length (rel)"
+            type    log
+            default { "0.05" }
+            range   { 1e-04 1 }
+            hidewhen "{ use_abs_length == 1 }"
+            help    "Target edge length relative to the bounding-box diagonal (-l). Lower values give a denser mesh."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "abs_edge_length"
+            label   "Ideal Edge Length (abs)"
+            type    float
+            default { "0.1" }
+            range   { 1e-06 10 }
+            hidewhen "{ use_abs_length == 0 }"
+            help    "Target edge length in world units, not scaled by the bounding box (-a)."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "stop_energy"
+            label   "Stop Energy"
+            type    float
+            default { "10" }
+            range   { 8 1000 }
+            help    "Stop optimizing once the max AMIPS energy drops below this (--stop-energy). Lower = better quality, longer runtime. 8 is near-perfect, 10 is the default."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "max_threads"
+            label   "Max Threads"
+            type    integer
+            default { "0" }
+            range   { 0! 64 }
+            help    "Maximum number of threads. 0 uses all available cores."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "sepparm_mesh1"
+            label   "Separator"
+            type    separator
+            default { "" }
+        }
+        parm {
+            name    "auto_orient"
+            label   "Auto-Fix Inward Normals"
+            type    toggle
+            default { "1" }
+            help    "If an input surface encloses negative volume (normals pointing inward), flip its faces on export. fTetWild's CSG inside/outside test is orientation-sensitive: an inward-facing input makes every boolean return an empty mesh."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "skip_simplify"
+            label   "Skip Input Simplification"
+            type    toggle
+            default { "0" }
+            help    "Skip the preprocessing/simplification stage (--skip-simplify). Use when the input is already clean and you want its triangles preserved as much as possible."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "coarsen"
+            label   "Coarsen Output"
+            type    toggle
+            default { "0" }
+            help    "Coarsen the output mesh as much as possible (--coarsen)."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "manifold_surface"
+            label   "Force Manifold Surface"
+            type    toggle
+            default { "0" }
+            help    "Post-process so the boundary surface is manifold (--manifold-surface)."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "smooth_open_boundary"
+            label   "Smooth Open Boundary"
+            type    toggle
+            default { "0" }
+            help    "Smooth open boundaries of non-closed inputs (--smooth-open-boundary)."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "filtering"
+            label   "Interior Extraction"
+            type    ordinal
+            default { "winding" }
+            menu {
+                "winding"   "Winding Number Filter (default)"
+                "floodfill" "Flood Fill"
+                "none"      "Keep Everything (no filtering)"
+            }
+            help    "How elements outside the surface are removed. Flood fill (--use-floodfill) is faster but less robust; Keep Everything (--disable-filtering) returns the whole background mesh."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "wn_mode"
+            label   "Winding Number"
+            type    ordinal
+            default { "default" }
+            menu {
+                "default" "Default"
+                "general" "General Winding Number"
+                "input"   "Use Input Surface"
+            }
+            hidewhen "{ filtering != winding }"
+            help    "--use-general-wn / --use-input-for-wn"
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "sepparm_mesh2"
+            label   "Separator"
+            type    separator
+            default { "" }
+        }
+        parm {
+            name    "sizing_field"
+            label   "Sizing Field Mesh (.msh)"
+            type    file
+            default { "" }
+            help    "Background tet mesh with a sizing field for spatially varying density (--bg-mesh)."
+            parmtag { "filechooser_mode" "read" }
+            parmtag { "filechooser_pattern" "*.msh" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "additional_options"
+            label   "Additional Options"
+            type    string
+            default { "" }
+            help    "Extra command-line flags appended verbatim, e.g. --log run.log --epsr-tags tags.txt"
+            parmtag { "script_callback_language" "python" }
+        }
+    }
+
+    group {
+        name    "fldr_out"
+        label   "Output"
+
+        parm {
+            name    "load_what"
+            label   "Load"
+            type    ordinal
+            default { "tets" }
+            menu {
+                "tets"    "Tetrahedra"
+                "surface" "Boundary Surface (tracked .obj)"
+            }
+            parmtag { "script_callback" "hou.phm().reload_result(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "import_quality"
+            label   "Import Quality Attribute"
+            type    toggle
+            default { "1" }
+            help    "Import fTetWild's per-tet scalar (energy-based color field) as prim attribute 'quality'."
+            parmtag { "script_callback" "hou.phm().reload_result(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "compute_entity"
+            label   "Per-Input Entity Attribute"
+            type    toggle
+            default { "1" }
+            help    "After a multi-input CSG run, classify every tet against each original input surface (winding number) and store the 1-based input index in the 'Entity' prim attribute. 0 = not inside any input (rare, envelope boundary). With a single input, Entity is always 1."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "entity_priority"
+            label   "Overlap Regions Belong To"
+            type    ordinal
+            default { "first" }
+            menu {
+                "first" "First Containing Input"
+                "last"  "Last Containing Input"
+            }
+            hidewhen "{ compute_entity == 0 }"
+            help    "Where inputs overlap (e.g. in a union), which input claims the shared tets."
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "passthrough"
+            label   "Before First Run Show"
+            type    ordinal
+            default { "input" }
+            menu {
+                "input" "First Input"
+                "empty" "Nothing"
+            }
+            parmtag { "script_callback" "hou.phm().reload_result(kwargs)" }
+            parmtag { "script_callback_language" "python" }
+        }
+        parm {
+            name    "verbosity"
+            label   "Log Level"
+            type    integer
+            default { "2" }
+            range   { 0! 6! }
+            help    "fTetWild log level: 0 = most verbose, 6 = off."
+            parmtag { "script_callback_language" "python" }
+        }
+    }
+}

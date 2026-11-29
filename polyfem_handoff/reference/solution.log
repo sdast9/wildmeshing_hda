@@ -1,0 +1,4 @@
+union/file 1103 cellwise body IDs verified 293 basis functions, zero flipped elements, z displacement range -0.01 0.0
+union/sop 1103 cellwise body IDs verified 293 basis functions, zero flipped elements, z displacement range -0.01 0.0
+single/sop 3047 cellwise body IDs verified 708 basis functions, zero flipped elements, z displacement range -0.01 0.0
+maximum absolute file/SOP displacement difference 1.4176590804049205e-10

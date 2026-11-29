@@ -1,0 +1,17 @@
+# fTetWild HDA v7 — cook: load the fTetWild result if it exists, otherwise
+# pass through the first input (the geometry starts as a copy of input 1).
+
+node = hou.pwd()
+geo = node.geometry()
+
+try:
+    loaded = node.hdaModule().load_result(node, geo)
+except hou.Error:
+    raise
+except Exception as exc:
+    raise hou.NodeError("Failed to load fTetWild result: %s" % exc)
+
+if not loaded:
+    if node.parm("passthrough").evalAsString() == "empty":
+        geo.clear()
+    # otherwise leave the input-1 copy as-is (live passthrough)

@@ -1,0 +1,60 @@
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh.msh -0 -format msh41 -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/union_raw.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:41:29 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh.msh'...
+Info    : 1996 nodes
+Info    : 1103 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/union_raw.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/union_raw.msh'
+Info    : Stopped on Sun Nov 29 16:41:29 2026 (From start: Wall 0.00282933s, CPU 0.038316s)
+IMPORTED union raw 293 1103 ['Gmsh physical group 1, 402 elements.', 'Gmsh physical group 2, 701 elements.'] ElementData False
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh_polyfem.msh -0 -format msh41 -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/union_export.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:41:29 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh_polyfem.msh'...
+Info    : 293 nodes
+Info    : 1103 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh_polyfem.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/union_export.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/union_export.msh'
+Info    : Stopped on Sun Nov 29 16:41:29 2026 (From start: Wall 0.00274908s, CPU 0.038024s)
+IMPORTED union export 293 1103 ['Gmsh physical group 1, 721 elements.', 'Gmsh physical group 2, 382 elements.'] ElementData False
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh_polyfem.msh -0 -format msh41 -save_all -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/union_all.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:41:29 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh_polyfem.msh'...
+Info    : 293 nodes
+Info    : 1103 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/union/mesh_polyfem.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/union_all.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/union_all.msh'
+Info    : Stopped on Sun Nov 29 16:41:29 2026 (From start: Wall 0.00274679s, CPU 0.037795s)
+IMPORTED union all 293 1103 ['Gmsh physical group 1, 721 elements.', 'Gmsh physical group 2, 382 elements.'] ElementData False
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh.msh -0 -format msh41 -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/saved_raw.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:41:29 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh.msh'...
+Info    : 8208 nodes
+Info    : 28796 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/saved_raw.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/saved_raw.msh'
+Info    : Stopped on Sun Nov 29 16:41:29 2026 (From start: Wall 0.0227571s, CPU 0.05652s)
+IMPORTED saved raw 8208 28796 ['Gmsh physical group 1, 12,878 elements.', 'Gmsh physical group 2, 15,918 elements.'] ElementData False
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh_polyfem.msh -0 -format msh41 -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/saved_export.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:41:30 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh_polyfem.msh'...
+Info    : 8208 nodes
+Info    : 28796 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh_polyfem.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/saved_export.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/saved_export.msh'
+Info    : Stopped on Sun Nov 29 16:41:30 2026 (From start: Wall 0.0322297s, CPU 0.066294s)
+IMPORTED saved export 8208 28795 ['Gmsh physical group 1, 18,060 elements.', 'Gmsh physical group 2, 10,735 elements.'] ElementData False
+Info    : Running '/opt/homebrew/bin/gmsh /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh_polyfem.msh -0 -format msh41 -save_all -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/saved_all.msh' [Gmsh 4.15.2-git, 1 node, max. 1 thread]
+Info    : Started on Sun Nov 29 16:41:30 2026
+Info    : Reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh_polyfem.msh'...
+Info    : 8208 nodes
+Info    : 28796 elements
+Info    : Done reading '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/checks/saved/mesh_polyfem.msh'
+Info    : Writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/saved_all.msh'...
+Info    : Done writing '/Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/roundtrip/saved_all.msh'
+Info    : Stopped on Sun Nov 29 16:41:30 2026 (From start: Wall 0.032008s, CPU 0.065848s)
+IMPORTED saved all 8208 28796 ['Gmsh physical group 1, 18,060 elements.', 'Gmsh physical group 2, 10,735 elements.', 'Elements without a Gmsh physical group, 1 elements.'] ElementData False

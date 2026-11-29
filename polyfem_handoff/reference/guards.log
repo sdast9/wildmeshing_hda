@@ -1,0 +1,2 @@
+[fTetWild] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/guards/mesh_polyfem.msh
+Verified native per-tet tags, refusal of missing/invalid sidecar, mixed boundary topology rejection, and preservation of previous export after failure.

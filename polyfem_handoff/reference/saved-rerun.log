@@ -1,0 +1,7 @@
+[fTetWild] warning: input 1 (archived_input) is not watertight (12 boundary edges, 4 non-manifold edges). CSG may be unreliable near these defects.
+[fTetWild] warning: input 2 (archived_input1) is not watertight (12 boundary edges, 4 non-manifold edges). CSG may be unreliable near these defects.
+[fTetWild] /Users/stevenabramowitch/Downloads/wildmeshing/fTetWild/build/FloatTetwild_bin --csg /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/reference/saved-rerun/fTetwild1_csg.json -o /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/reference/saved-rerun/fTetwild1.msh -e 0.001 -l 0.05 --stop-energy 10.0 --level 2 --max-threads 2 --coarsen --manifold-surface
+[fTetWild] fTetwild1 finished in 21.4s -> /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/reference/saved-rerun/fTetwild1.msh
+() Done in 21.4s
+[fTetWild] Wrote /Users/stevenabramowitch/Downloads/wildmeshing/polyfem_handoff/reference/saved-rerun/fTetwild1_polyfem.msh
+saved rerun 8177 28602 Counter({1: 17875, 2: 10727})
